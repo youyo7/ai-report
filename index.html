@@ -46,7 +46,7 @@ body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto San
 .vtabs .legend{margin-left:auto;font-size:12.5px;color:var(--sub)}
 .vtabs .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--red);margin-right:5px;vertical-align:-1px}
 .view{display:none;flex:1;min-height:0}.view.on{display:block}
-.cols{display:grid;grid-template-columns:1fr 1.75fr 1fr 1fr 1.5fr;gap:10px;height:100%}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.15fr;gap:10px;height:100%}
 .col{background:var(--soft);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .col .ch{font-size:14.5px;font-weight:800;padding:2px 2px 7px;border-bottom:3px solid;display:flex;justify-content:space-between;align-items:end}
 .col .ch span{font-weight:500;color:var(--sub);font-size:12px}
@@ -125,12 +125,9 @@ tr.click{cursor:pointer}
 .prop .c p{font-size:16px;color:var(--sub);line-height:1.7;margin:0}
 .closing{margin-top:26px;text-align:center;font-size:22px;font-weight:800;color:var(--navy)}
 .own{display:block;max-height:100%;max-width:100%;margin:0 auto;border:1px solid var(--line);cursor:zoom-in;background:#fff}
-#nav{position:fixed;top:8px;right:12px;display:flex;gap:3px;z-index:30;background:rgba(18,22,28,.8);padding:4px;border-radius:999px}
+#nav{position:fixed;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:3px;z-index:30;background:rgba(18,22,28,.8);padding:4px;border-radius:999px}
 #nav button{border:0;background:transparent;color:#cfd5de;font-family:inherit;font-size:12.5px;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
 #nav button.on{background:#fff;color:#1c2430;font-weight:700}
-#themes{position:fixed;top:8px;left:12px;display:flex;gap:4px;align-items:center;z-index:31;background:#c0392b;padding:5px 6px 5px 14px;border-radius:999px;color:#fff;font-size:13px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-#themes button{border:0;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-family:inherit;font-size:12.5px;padding:6px 12px;border-radius:999px;cursor:pointer}
-#themes button.on{background:#fff;color:#1c2430;font-weight:700}
 .arrow{position:fixed;top:50%;transform:translateY(-50%);z-index:30;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 #prev{left:12px}#next{right:12px}
 .zoom{position:fixed;inset:0;background:rgba(10,14,22,.9);display:none;align-items:center;justify-content:center;z-index:60;cursor:zoom-out;padding:20px}
@@ -152,59 +149,10 @@ tr.click{cursor:pointer}
 .tA .cover .kick{color:var(--navy)}
 .tA .tile,.tA .envc,.tA .pair .p,.tA .prop .c{border-radius:3px}
 
-/* B안: 컨설팅형 */
-.tB{--bh:46px;--mh:78px}
-.tB .band{padding-top:14px;align-items:flex-end}
-.tB .band .sec{color:var(--navy);font-size:12.5px;letter-spacing:.3px}
-.tB .band .sec::after{content:" ·"}
-.tB .band h2{font-size:13px;font-weight:700;color:var(--sub)}
-.tB .band .logo{height:14px;opacity:.75}
-.tB .msg{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.8px;line-height:1.3;border-bottom:2px solid var(--navy);margin:0 44px;padding:0}
-.tB .foot{border-top:1px solid var(--line);margin:0 44px;padding:0}
-.tB th{background:transparent;color:var(--ink);border-bottom:2px solid var(--ink)}
-.tB td{border-bottom:1px solid var(--line)}
-.tB .col{background:transparent;border:1px solid var(--line)}
-.tB .tile{border-left-width:3px}
-.tB .grow.hd>div{background:transparent;color:var(--sub);border-bottom:2px solid var(--ink);border-radius:0;text-align:left;padding-left:0}
-.tB .grow.hd>div:nth-child(3){color:var(--red);border-bottom-color:var(--red)}
-.tB .grow.hd>div:nth-child(2),.tB .grow.hd>div:nth-child(4){border:0}
-.tB .grow .g1,.tB .grow .g3{border:0;border-bottom:1px solid var(--line);border-radius:0;padding-left:0}
-.tB .grow .g2{border:0;border-left:4px solid var(--red);border-radius:0;background:var(--red-l)}
-.tB .envc,.tB .pair .p,.tB .prop .c{border:0;border-top:4px solid;border-radius:0;background:var(--soft)}
-.tB .why .side{border-width:0;border-top:4px solid;border-radius:0}
-.tB .cover .bar{height:100%;width:14px;right:auto;background:linear-gradient(180deg,var(--navy),var(--teal) 55%,var(--amber))}
-.tB .cover .kick{color:var(--teal)}
-.tB .cover h1{font-size:50px}
-
-/* C안: 키노트형 */
-.tC{--bh:46px;--mh:80px;--bg:#0f1b2d;--ink:#eef2f7;--sub:#9fb0c6;--line:rgba(255,255,255,.14);--soft:rgba(255,255,255,.05);--card:rgba(255,255,255,.06);
-  --red:#ff6b5e;--red-l:rgba(255,107,94,.12);--navy:#4c8dd6;--teal:#2fb39e;--amber:#e3a043;--plum:#a483d6;--slate:#7f93ab;
-  --navy-l:rgba(76,141,214,.12);--amber-l:rgba(227,160,67,.12);--slate-l:rgba(255,255,255,.08)}
-.tC .band .sec{color:var(--teal);font-size:12.5px;letter-spacing:.5px}
-.tC .band h2{font-size:13px;color:var(--sub);font-weight:700}
-.tC .band .logo{filter:invert(1);opacity:.8;height:14px}
-.tC .msg{font-size:28px;font-weight:800;letter-spacing:-.8px;line-height:1.3}
-.tC th{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line)}
-.tC td{border:1px solid var(--line)}
-.tC .vtabs button{background:transparent;color:var(--sub)}
-.tC .vtabs button.on{background:var(--navy);color:#fff}
-.tC .usbox b.t{color:var(--ink)}
-.tC .usbox .pills b{background:transparent;color:var(--ink)}
-.tC .grow.hd>div:nth-child(1){background:var(--navy)}
-.tC .grow.hd>div:nth-child(3){background:var(--red)}
-.tC .grow.hd>div:nth-child(5){background:var(--slate)}
-.tC .grow .g2{border-color:rgba(255,107,94,.4);border-left-color:var(--red)}
-.tC .closing{color:#fff}
-.tC .cover{background:radial-gradient(1200px 600px at 85% 20%,#1d3557 0%,#0f1b2d 60%)}
-.tC .cover .lg{filter:invert(1)}
-.tC .cover .kick{color:var(--teal)}
-.tC .cover h1{font-size:52px}
-.tC .tag,.tC .prop .c .no,.tC .envc h3 .no,.tC .chain span,.tC .tfmini .lead-b{color:#0f1b2d}
 </style>
 </head>
 <body class="tA">
 <div id="nav"></div>
-<div id="themes">양식 선택<button data-t="tA">A 보고서형</button><button data-t="tB">B 컨설팅형</button><button data-t="tC">C 키노트형</button></div>
 <button class="arrow" id="prev" aria-label="이전">‹</button>
 <button class="arrow" id="next" aria-label="다음">›</button>
 
@@ -216,14 +164,14 @@ tr.click{cursor:pointer}
     <img class="lg" src="img/logo_l.png" alt="WOOREE">
     <div class="kick">AI 활용 업무 개선 보고</div>
     <h1>도구는 있다.<br>좋은 결과물이 나올 환경이 없다.</h1>
-    <div class="subt">최근 AI 작업 11가지로 본 근본 문제와 해결 방향</div>
+    <div class="subt">최근 AI 작업 10가지로 본 근본 문제와 해결 방향</div>
   </div>
   <div class="by"><b>Brian Kang</b>2026. 12. 03</div>
 </section>
 
 <section class="slide" data-t="1. 최근 AI 작업">
   <div class="band"><span class="sec">1</span><h2>최근 AI 작업</h2><img class="logo" src="img/logo_l.png" alt=""></div>
-  <p class="msg">최근 AI로 계열사 업무 11가지를 직접 만들고 개선해 봤습니다</p>
+  <p class="msg">최근 AI로 계열사 업무 10가지를 직접 만들고 개선해 봤습니다</p>
   <div class="body">
     <div class="vtabs">
       <button class="on" data-v="v1">계열사별 보기</button>
@@ -362,8 +310,6 @@ const W=[
  {a:'bio',t:'우리바이오 견적도우미',one:'과거 견적 2,240건 기반 견적 작성 웹 프로그램',
   bg:'영업 견적 작성이 오래 걸리고, 가견적이 나가는 문제',did:'과거 견적 검색·복제, 배합비·단가 수정, 국문·영문 견적서 엑셀·PDF 출력, 아이디 로그인',
   gap:'실제 병목이 무엇인지 문제 정의가 없고, 위에서 필요성을 느끼지 않으니 실제로 쓰려는 생각이 없음',img:'th_quote.jpg',link:'https://quote.wrbio.co.kr'},
- {a:'bio',t:'우리바이오 실적분석 개선안',one:'사유코드 16개 · 확도 4단계 · 이월관리 시트',
-  bg:'매월 계획대비 실적 사유가 "수주 이월"로만 끝남',did:'8월 자료 기준 보고 시트, 사유입력·이월관리 시트, 요약 분석표 5종 설계 (2026.10.15)',gap:'',img:'th_bio.jpg',link:''},
  {a:'bio',t:'우리바이오 OEM 홍보 사이트',one:'공개 데이터로 만든 제조 실적 사이트 시안',
   bg:'OEM·ODM 고객 유치',did:'식약처 공개 신고 데이터 중 우리바이오 제조 제품 998개를 원료·제형별로 찾아보는 시안',gap:'',img:'th_oem.jpg',link:'https://oem.wrbio.co.kr'},
  {a:'haru',t:'하루틴 AI 공모전 · 영상',one:'AI 영상 예시, 공모전 홍보 영상, 유사 사례 보고서',
@@ -387,7 +333,7 @@ const cols=document.getElementById('cols');
 Object.keys(A).forEach(k=>{
   const items=W.map((w,i)=>({...w,i})).filter(w=>w.a===k);
   const col=document.createElement('div');col.className='col';
-  col.innerHTML=`<div class="ch" style="border-color:${A[k].c};color:${A[k].c}">${A[k].n}<span>${items.length}건</span></div><div class="tl" style="grid-template-columns:${k==='bio'?'1fr 1fr':'1fr'}"></div>`;
+  col.innerHTML=`<div class="ch" style="border-color:${A[k].c};color:${A[k].c}">${A[k].n}<span>${items.length}건</span></div><div class="tl" style="grid-template-columns:1fr"></div>`;
   items.forEach(w=>{const t=document.createElement('div');t.className='tile';t.style.borderLeftColor=A[k].c;
     t.innerHTML=`<div class="n">${w.i+1}</div><h4>${w.t}</h4><p>${w.one}</p>${w.gap?'<span class="gapdot">보인 갭 있음</span>':''}`;
     t.onclick=()=>openPop(w.i);col.querySelector('.tl').appendChild(t);});
@@ -417,14 +363,11 @@ const S=[...document.querySelectorAll('.slide')];let cur=0;
 const nav=document.getElementById('nav');
 S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.t;b.onclick=()=>go(i);nav.appendChild(b);
   const pg=s.querySelector('.pg');if(pg)pg.textContent=`${i+1} / ${S.length}`;});
-const P=new URLSearchParams(location.search);
 function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('on',j===cur));
   [...nav.children].forEach((b,j)=>b.classList.toggle('on',j===cur));pop.classList.remove('on');
   document.getElementById('prev').style.visibility=cur?'visible':'hidden';
   document.getElementById('next').style.visibility=cur<S.length-1?'visible':'hidden';
-  history.replaceState(null,'','?t='+document.body.className.slice(1)+'#'+(cur+1));}
-function theme(t){document.body.className=t;document.querySelectorAll('#themes button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));go(cur);}
-document.querySelectorAll('#themes button').forEach(b=>b.onclick=()=>theme(b.dataset.t));
+  history.replaceState(null,'','#'+(cur+1));}
 document.getElementById('prev').onclick=()=>go(cur-1);
 document.getElementById('next').onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{if(e.key==='Escape'){pop.classList.remove('on');document.getElementById('zoom').classList.remove('on');return}
@@ -433,7 +376,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){pop.classList.remove('on');d
 function fit(){const st=document.getElementById('stage');const s=Math.min((innerWidth-110)/1280,(innerHeight-100)/720);st.style.transform=`scale(${s})`}
 addEventListener('resize',fit);fit();
 cur=(parseInt(location.hash.slice(1)||'1',10)-1)||0;
-theme('t'+(((P.get('t')||'A').toUpperCase().replace(/[^ABC]/g,''))||'A'));
+go(cur);
 </script>
 </body>
 </html>
