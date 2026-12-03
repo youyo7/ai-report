@@ -87,10 +87,11 @@ tr.click{cursor:pointer}
 .gaps{display:grid;grid-template-rows:auto repeat(3,1fr);gap:8px;flex:1;min-height:0}
 .grow{display:grid;grid-template-columns:200px 34px 1fr 34px 250px;align-items:stretch}
 .grow.hd>div{font-size:13px;font-weight:800;text-align:center;padding:7px;border-radius:5px;color:#fff}
-.grow .g1,.grow .g3{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:15px;font-weight:600}
+.grow .g1,.grow .g3{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:15px;font-weight:600}
 .grow .g3{font-weight:500;font-size:14.5px}
 .grow .g3 small{color:var(--sub);font-size:12px}
-.grow .g2{background:var(--red-l);border:1.5px solid #e9b4ae;border-left:6px solid var(--red);border-radius:6px;padding:12px 20px;display:flex;align-items:center;font-size:16.5px;font-weight:700;color:var(--red);line-height:1.5}
+.grow .g2{background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:6px;padding:12px 20px;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:var(--ink);line-height:1.5}
+.grow .g2 i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--red-l);color:var(--red);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
 .grow .ar{display:flex;align-items:center;justify-content:center;color:#a2abb6;font-size:22px}
 .env{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;min-height:0}
 .envc{background:var(--card);border:1px solid var(--line);border-top:6px solid;border-radius:8px;padding:20px 24px}
@@ -143,9 +144,9 @@ tr.click{cursor:pointer}
 .tA .foot{border-top:1px solid var(--line)}
 .tA th{background:var(--navy);color:#fff;border:1px solid var(--navy)}
 .tA td{border:1px solid var(--line)}
-.tA .grow.hd>div:nth-child(1){background:var(--navy)}
+.tA .grow.hd>div:nth-child(1){background:var(--slate)}
 .tA .grow.hd>div:nth-child(3){background:var(--red)}
-.tA .grow.hd>div:nth-child(5){background:var(--slate)}
+.tA .grow.hd>div:nth-child(5){background:var(--teal)}
 .tA .cover .kick{color:var(--navy)}
 .tA .tile,.tA .envc,.tA .pair .p,.tA .prop .c{border-radius:3px}
 
@@ -170,6 +171,27 @@ tr.click{cursor:pointer}
 .cm img{width:100%;max-height:440px;object-fit:contain;border:1px solid var(--line);background:#fff;cursor:zoom-in}
 .ca{text-align:center;font-size:28px;color:#9aa3ae}
 .cnote{font-size:12.5px;color:var(--sub);text-align:right;margin-top:8px}
+.col .ch{color:#fff!important;border:0!important;border-radius:6px;padding:7px 10px!important;align-items:center!important}
+.col .ch span{color:rgba(255,255,255,.85)!important}
+.tile{border-left-width:1px!important}
+.tile .n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;color:#fff!important;font-size:12px;margin-bottom:4px}
+.rt2 td{font-size:14px;padding:16px 12px;vertical-align:middle;border:1px solid var(--line)}
+.rt2 th{color:#fff;border:1px solid var(--line);font-size:13.5px;padding:8px}
+.rt2 th:first-child{background:var(--slate)}
+.rt2 th.h-pb{background:var(--red)}.rt2 th.h-ex{background:var(--slate)}.rt2 th.h-why{background:var(--plum)}.rt2 th.h-sv{background:var(--teal)}
+.rt2 td.pb{font-weight:800;font-size:15px;line-height:1.45;background:var(--red-l)}
+.rt2 td.sv{font-weight:700;color:var(--teal);font-size:14px;line-height:1.5;background:var(--teal-l)}
+.rt2 .ex,.rt2 .wy{display:flex;gap:8px;align-items:baseline;padding:3px 0;line-height:1.45}
+.wt{flex:none;font-size:11.5px;font-weight:800;border-radius:3px;padding:1px 7px;border:1.5px solid}
+.wt.p{color:var(--amber);border-color:var(--amber);background:#fff}
+.wt.o{color:var(--navy);border-color:var(--navy);background:#fff}
+.disc{display:grid;grid-template-columns:230px 1fr 1fr 1fr;gap:8px;margin-top:12px}
+.disc .dq{background:var(--plum);color:#fff;border-radius:6px;padding:10px 14px;font-weight:800;font-size:15px}
+.disc .dq span{display:block;font-size:11.5px;font-weight:600;opacity:.85}
+.disc .dc{background:var(--plum-l);border-radius:6px;padding:10px 12px;font-size:13.5px;font-weight:600;display:flex;gap:8px;align-items:center;line-height:1.4}
+.disc .dc b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.tfchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tfchips span{color:#fff;font-weight:700;font-size:13.5px;border-radius:4px;padding:6px 11px}
 </style>
 </head>
 <body class="tA">
@@ -214,9 +236,9 @@ tr.click{cursor:pointer}
   <div class="body">
     <div class="gaps">
       <div class="grow hd"><div>목적</div><div></div><div>빠진 것</div><div></div><div>AI로 만든 결과물</div></div>
-      <div class="grow"><div class="g1"><span><span class="tag" style="background:var(--amber)">조명</span></span>온라인으로 잘 팔아보자</div><div class="ar">→</div><div class="g2">조명 산업에서 잘 되는 곳을 찾아 벤치마킹하는 고민 없이, 예시 홈페이지처럼 촬영해 보기에 머무름</div><div class="ar">→</div><div class="g3">장수램프 상세페이지 샘플 + 소개 영상</div></div>
-      <div class="grow"><div class="g1"><span><span class="tag" style="background:var(--teal)">바이오</span></span>견적을 빨리, 제대로 내자</div><div class="ar">→</div><div class="g2">실제 병목이 무엇인지 문제 정의가 없고, 위에서 필요성을 못 느끼니 실제로 쓰려는 생각이 없음</div><div class="ar">→</div><div class="g3">견적도우미<small>quote.wrbio.co.kr</small></div></div>
-      <div class="grow"><div class="g1"><span><span class="tag" style="background:var(--plum)">하루틴</span></span>광고비 없이 광고할 방법을 찾자</div><div class="ar">→</div><div class="g2">하루틴을 본질적으로 어떻게 알릴지 고민이 부족하고, 외주에 익숙해 내부에서 해결할 생각이 부족</div><div class="ar">→</div><div class="g3">AI 영상 예시 · 공모전 홍보 영상</div></div>
+      <div class="grow"><div class="g1"><span><span class="tag" style="background:var(--amber)">조명</span></span>온라인으로 잘 팔아보자</div><div class="ar">→</div><div class="g2"><i>!</i>조명 산업에서 잘 되는 곳을 찾아 벤치마킹하는 고민 없이, 예시 홈페이지처럼 촬영해 보기에 머무름</div><div class="ar">→</div><div class="g3">장수램프 상세페이지 샘플 + 소개 영상</div></div>
+      <div class="grow"><div class="g1"><span><span class="tag" style="background:var(--teal)">바이오</span></span>견적을 빨리, 제대로 내자</div><div class="ar">→</div><div class="g2"><i>!</i>실제 병목이 무엇인지 문제 정의가 없고, 위에서 필요성을 못 느끼니 실제로 쓰려는 생각이 없음</div><div class="ar">→</div><div class="g3">견적도우미<small>quote.wrbio.co.kr</small></div></div>
+      <div class="grow"><div class="g1"><span><span class="tag" style="background:var(--plum)">하루틴</span></span>광고비 없이 광고할 방법을 찾자</div><div class="ar">→</div><div class="g2"><i>!</i>하루틴을 본질적으로 어떻게 알릴지 고민이 부족하고, 외주에 익숙해 내부에서 해결할 생각이 부족</div><div class="ar">→</div><div class="g3">AI 영상 예시 · 공모전 홍보 영상</div></div>
     </div>
   </div>
   <div class="foot"><span class="pg"></span></div>
@@ -226,42 +248,33 @@ tr.click{cursor:pointer}
   <div class="band"><span class="sec">3</span><h2>근본 문제와 해결 방향</h2><img class="logo" src="img/logo_l.png" alt=""></div>
   <p class="msg">도구는 있다. 좋은 결과물이 나올 환경이 없다.</p>
   <div class="body">
-    <div class="rs">
-      <div class="rs-l">
-        <p class="lead" style="margin-bottom:10px">AI로 시간과 비용은 줄일 수 있습니다. 하지만 목적은 좋은 결과물이고, 그것을 막는 환경은 두 가지입니다.</p>
-        <table class="rt">
-          <tr><th style="width:44px">No</th><th style="width:210px">환경 문제</th><th>사례</th><th style="width:260px">해결 방향</th></tr>
-          <tr><td class="c">1</td><td class="pb">문제와 나아갈 방향이<br>정의되지 않는다</td>
-            <td><div class="ex"><span class="tag" style="background:var(--amber)">조명</span>무엇으로 잘 팔지 정하지 않고, 예시처럼 만들어 보기부터 시작</div>
-                <div class="ex"><span class="tag" style="background:var(--teal)">바이오</span>견적의 실제 병목이 무엇인지 정의 없이 도구부터</div>
-                <div class="ex"><span class="tag" style="background:var(--plum)">하루틴</span>하루틴을 어떻게 알릴지보다 돈 안 드는 방법부터</div></td>
-            <td class="sv">권한을 받아 전부 분석하고,<br>부서별 병목과 방향을 먼저 정의</td></tr>
-          <tr><td class="c">2</td><td class="pb">같이 고민하고 판단할<br>사람이 없다</td>
-            <td><div class="ex"><span class="tag" style="background:var(--teal)">바이오</span>위에서 필요성을 느끼지 않으니, 실무도 쓸 생각이 없음</div>
-                <div class="ex"><span class="tag" style="background:var(--plum)">하루틴</span>계속된 agency 외주화로 내부에서 풀어 볼 생각이 약해짐</div>
-                <div class="ex"><span class="tag" style="background:var(--slate)">공통</span>만들어 가도 "무엇이 더 나은지" 함께 따져 줄 상대가 없음</div></td>
-            <td class="sv">무엇이 나은지 생각할 수 있는 사람이 주도하고, 의지 있는 실무자와 TF</td></tr>
-        </table>
-        <div class="bottomline" style="margin-top:12px">
-          <div><span>전제</span>돈만 있다고 되는 문제가 아닙니다</div>
-          <div><span>방식</span>의지 있는 사람들과 하나씩 개선하면 못 할 게 없습니다</div>
-        </div>
-      </div>
-      <div class="note">
-        <div class="nt">[ 함께 생각해 볼 것 ]</div>
-        <div class="nh">▶ 왜 반복될까: 사람의 문제라면</div>
-        <div class="nd">- 문제를 정의하고 끝까지 끌고 갈 사람이 부족하다</div>
-        <div class="nd">- 새로운 방식으로 바꾸려는 의지가 약하다</div>
-        <div class="nd">- 외주에 맡기는 것이 익숙해졌다</div>
-        <div class="nh">▶ 조직의 문제라면</div>
-        <div class="nd">- 좋은 결과물을 만들어도 평가·보상으로 돌아오지 않는다</div>
-        <div class="nd">- 권한과 역할이 분명하지 않아, 누가 끝까지 챙길지 정해지지 않는다</div>
-        <div class="nd">- 위에서 방향을 정하지 않으면 실무는 움직일 이유가 없다</div>
-        <div class="nh">▶ 성과금 같은 구조가 필요할까</div>
-        <div class="nd">- 좋은 결과물을 만든 사람·팀이 인정받는 구조(평가·성과금)</div>
-        <div class="nd">- 돈보다 먼저 권한과 함께 판단해 주는 윗선</div>
-        <div class="nd">- TF 참여를 평가에 반영</div>
-      </div>
+    <p class="lead" style="margin-bottom:10px">AI로 시간과 비용은 줄일 수 있습니다. 하지만 목적은 좋은 결과물이고, 그것을 막는 환경은 두 가지입니다.</p>
+    <table class="rt2">
+      <tr><th style="width:40px">No</th><th class="h-pb" style="width:170px">환경 문제</th><th class="h-ex">사례</th><th class="h-why" style="width:300px">왜 반복될까</th><th class="h-sv" style="width:210px">해결 방향</th></tr>
+      <tr><td class="c">1</td><td class="pb">문제와 나아갈 방향이<br>정의되지 않는다</td>
+        <td><div class="ex"><span class="tag" style="background:var(--amber)">조명</span>무엇으로 잘 팔지 정하지 않고, 예시처럼 만들어 보기부터 시작</div>
+            <div class="ex"><span class="tag" style="background:var(--teal)">바이오</span>견적의 실제 병목이 무엇인지 정의 없이 도구부터</div>
+            <div class="ex"><span class="tag" style="background:var(--plum)">하루틴</span>하루틴을 어떻게 알릴지보다 돈 안 드는 방법부터</div></td>
+        <td><div class="wy"><span class="wt p">사람</span>문제를 정의하고 끝까지 끌고 갈 사람이 부족하다</div>
+            <div class="wy"><span class="wt o">조직</span>위에서 방향을 정하지 않으면 실무는 움직일 이유가 없다</div></td>
+        <td class="sv">권한을 받아 전부 분석하고,<br>부서별 병목과 방향을 먼저 정의</td></tr>
+      <tr><td class="c">2</td><td class="pb">같이 고민하고 판단할<br>사람이 없다</td>
+        <td><div class="ex"><span class="tag" style="background:var(--teal)">바이오</span>위에서 필요성을 느끼지 않으니, 실무도 쓸 생각이 없음</div>
+            <div class="ex"><span class="tag" style="background:var(--plum)">하루틴</span>계속된 agency 외주화로 내부에서 풀어 볼 생각이 약해짐</div>
+            <div class="ex"><span class="tag" style="background:var(--slate)">공통</span>만들어 가도 "무엇이 더 나은지" 함께 따져 줄 상대가 없음</div></td>
+        <td><div class="wy"><span class="wt p">사람</span>외주에 익숙해지고, 새로운 방식으로 바꾸려는 의지가 약하다</div>
+            <div class="wy"><span class="wt o">조직</span>권한과 역할이 분명하지 않고, 좋은 결과물이 평가·보상으로 돌아오지 않는다</div></td>
+        <td class="sv">무엇이 나은지 생각할 수 있는 사람과, 의지 있는 각 계열사 실무자로 TF</td></tr>
+    </table>
+    <div class="disc">
+      <div class="dq"><span>함께 생각해 볼 것</span>성과금 같은 구조가 필요할까?</div>
+      <div class="dc"><b>1</b>좋은 결과물을 만든 사람·팀이 인정받는 구조 (평가·성과금)</div>
+      <div class="dc"><b>2</b>돈보다 먼저, 권한과 함께 판단해 주는 윗선</div>
+      <div class="dc"><b>3</b>TF 참여를 평가에 반영</div>
+    </div>
+    <div class="bottomline" style="margin-top:10px">
+      <div><span>전제</span>돈만 있다고 되는 문제가 아닙니다</div>
+      <div><span>방식</span>의지 있는 사람들과 하나씩 개선하면 못 할 게 없습니다</div>
     </div>
   </div>
   <div class="foot"><span class="pg"></span></div>
@@ -269,14 +282,15 @@ tr.click{cursor:pointer}
 
 <section class="slide" data-t="4. 제안">
   <div class="band"><span class="sec">4</span><h2>제안</h2><img class="logo" src="img/logo_l.png" alt=""></div>
-  <p class="msg">회장님 말씀대로 ERP부터, 제가 주도하는 TF로 하나씩 개선하겠습니다</p>
+  <p class="msg">회장님 말씀대로 ERP부터, 의지 있는 계열사 실무자 TF로 하나씩 개선하겠습니다</p>
   <div class="body">
     <div class="prop">
       <div class="c" style="border-top-color:var(--navy)"><div class="no" style="background:var(--navy)">1</div><h3>회장님 말씀대로 ERP 개선부터</h3>
         <p>권한을 주고 전부 분석시키면, 부서별로 하나씩 개선할 수 있습니다.</p>
         <div class="chain v"><span style="background:var(--navy)">① 권한</span><span style="background:var(--teal)">② 전부 분석</span><span style="background:var(--amber)">③ 병목·방향 정의</span><span style="background:var(--plum)">④ 부서별 하나씩 개선</span></div></div>
-      <div class="c" style="border-top-color:var(--teal)"><div class="no" style="background:var(--teal)">2</div><h3>제가 주도하고, 의지 있는 실무자와 TF</h3>
-        <p>회사 상황을 알고 개선하고 싶습니다. 조명, 바이오, 하루틴, US 법인까지 직접 다루며 어디서 막히는지 봐 왔고, 이미 AI로 바꿔 보고 있습니다.</p></div>
+      <div class="c" style="border-top-color:var(--teal)"><div class="no" style="background:var(--teal)">2</div><h3>TF 구성: 의지 있는 각 계열사 실무자</h3>
+        <p>회사 상황을 알고 개선하고 싶은 사람들이 모여, 무엇이 나은지 함께 판단하며 부서별로 하나씩 바꿉니다.</p>
+        <div class="tfchips"><span style="background:var(--amber)">조명</span><span style="background:var(--teal)">바이오</span><span style="background:var(--plum)">하루틴</span><span style="background:var(--slate)">US 법인</span><span style="background:var(--navy)">그룹</span></div></div>
       <div class="c" style="border-top-color:var(--amber)"><div class="no" style="background:var(--amber)">3</div><h3>AI 예산이 필요합니다</h3>
         <p>한 번 만들고 끝나는 것이 아니라, 계속 쓰고 고쳐 좋은 결과물로 만들려면 도구와 운영을 위한 예산이 있어야 합니다.</p></div>
     </div>
@@ -304,7 +318,7 @@ tr.click{cursor:pointer}
 
 <script>
 function zoomImg(s){document.getElementById('zoomImg').src=s;document.getElementById('zoom').classList.add('on')}
-const A={jo:{n:'조명',c:'var(--amber)'},bio:{n:'바이오',c:'var(--teal)'},haru:{n:'하루틴',c:'var(--plum)'},us:{n:'US 법인',c:'var(--slate)'},grp:{n:'그룹',c:'var(--navy)'}};
+const A={jo:{n:'조명',c:'var(--amber)',l:'var(--amber-l)'},bio:{n:'바이오',c:'var(--teal)',l:'var(--teal-l)'},haru:{n:'하루틴',c:'var(--plum)',l:'var(--plum-l)'},us:{n:'US 법인',c:'var(--slate)',l:'var(--slate-l)'},grp:{n:'그룹',c:'var(--navy)',l:'var(--navy-l)'}};
 const W=[
  {a:'jo',t:'우리조명 몰 리뉴얼',one:'장수램프 몰 제품으로 소개 영상이 들어간 상세페이지 샘플',
   bg:'조명을 온라인으로 잘 팔아보자 (사장님)',did:'장수램프 몰 제품으로 사진 갤러리 안에 소개 영상이 들어가는 상세페이지 샘플 3종, 촬영본 편집 영상',
@@ -335,9 +349,9 @@ const cols=document.getElementById('cols');
 Object.keys(A).forEach(k=>{
   const items=W.map((w,i)=>({...w,i})).filter(w=>w.a===k);
   const col=document.createElement('div');col.className='col';
-  col.innerHTML=`<div class="ch" style="border-color:${A[k].c};color:${A[k].c}">${A[k].n}<span>${items.length}건</span></div><div class="tl" style="grid-template-columns:1fr"></div>`;
+  col.style.background=A[k].l;col.innerHTML=`<div class="ch" style="background:${A[k].c}">${A[k].n}<span>${items.length}건</span></div><div class="tl" style="grid-template-columns:1fr"></div>`;
   items.forEach(w=>{const t=document.createElement('div');t.className='tile';t.style.borderLeftColor=A[k].c;
-    t.innerHTML=`<div class="n">${w.i+1}</div><h4>${w.t}</h4><p>${w.one}</p>`;
+    t.innerHTML=`<div class="n" style="background:${A[k].c}">${w.i+1}</div><h4>${w.t}</h4><p>${w.one}</p>`;
     t.onclick=()=>openPop(w.i);col.querySelector('.tl').appendChild(t);});
   cols.appendChild(col);
 });
