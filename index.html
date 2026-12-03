@@ -192,6 +192,32 @@ tr.click{cursor:pointer}
 .disc .dc b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
 .tfchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .tfchips span{color:#fff;font-weight:700;font-size:13.5px;border-radius:4px;padding:6px 11px}
+/* 1장: 계열사 색은 머리 선·글자·번호에만 */
+.col{background:var(--soft)!important;padding:8px!important;gap:6px!important}
+.col .ch{background:#fff!important;border:1px solid var(--line)!important;border-top:4px solid!important;border-radius:6px;padding:7px 10px!important}
+.col .ch span{color:var(--sub)!important}
+.col .tl{gap:6px!important}
+.tile{padding:9px 11px!important}
+.tile h4{font-size:14.5px!important;margin:1px 0 3px!important}
+.tile .n{min-width:20px;height:20px;font-size:11px;margin-bottom:2px}
+/* 2~4장: 남색 + 회색만 */
+.calm .tag{background:#fff!important;color:var(--slate)!important;border:1px solid #b7bfca;font-weight:700}
+.tA .calm .grow.hd>div:nth-child(1),.tA .calm .grow.hd>div:nth-child(3),.tA .calm .grow.hd>div:nth-child(5){background:var(--navy)}
+.calm .grow .g2 i{background:#fff;border:1.5px solid var(--red)}
+.calm .rt2 th,.calm .rt2 th:first-child,.calm .rt2 th.h-pb,.calm .rt2 th.h-ex,.calm .rt2 th.h-why,.calm .rt2 th.h-sv{background:var(--navy)}
+.calm .rt2 td.pb{background:#fff;color:var(--ink)}
+.calm .rt2 td.sv{background:#fff;color:var(--navy)}
+.calm .wt.p,.calm .wt.o{color:var(--slate);border-color:#b7bfca}
+.calm .disc .dq{background:var(--navy)}
+.calm .disc .dc{background:var(--soft)}
+.calm .disc .dc b{background:var(--navy)}
+.calm .prop .c{border-top-color:var(--navy)!important}
+.calm .prop .c .no{background:var(--navy)!important}
+.calm .chain span:nth-child(1){background:#1f3a5f!important}
+.calm .chain span:nth-child(2){background:#2e4e78!important}
+.calm .chain span:nth-child(3){background:#46668f!important}
+.calm .chain span:nth-child(4){background:#6181a8!important}
+.calm .tfchips span{background:#fff!important;color:var(--slate);border:1px solid #b7bfca}
 </style>
 </head>
 <body class="tA">
@@ -230,7 +256,7 @@ tr.click{cursor:pointer}
   <div class="foot"><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-t="2. 공통으로 보인 갭">
+<section class="slide calm" data-t="2. 공통으로 보인 갭">
   <div class="band"><span class="sec">2</span><h2>공통으로 보인 갭</h2><img class="logo" src="img/logo_l.png" alt=""></div>
   <p class="msg">결과물은 나왔지만, 목적과 결과물 사이의 '문제 정의'가 매번 비어 있었습니다</p>
   <div class="body">
@@ -244,7 +270,7 @@ tr.click{cursor:pointer}
   <div class="foot"><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-t="3. 근본 문제와 해결 방향">
+<section class="slide calm" data-t="3. 근본 문제와 해결 방향">
   <div class="band"><span class="sec">3</span><h2>근본 문제와 해결 방향</h2><img class="logo" src="img/logo_l.png" alt=""></div>
   <p class="msg">도구는 있다. 좋은 결과물이 나올 환경이 없다.</p>
   <div class="body">
@@ -280,7 +306,7 @@ tr.click{cursor:pointer}
   <div class="foot"><span class="pg"></span></div>
 </section>
 
-<section class="slide" data-t="4. 제안">
+<section class="slide calm" data-t="4. 제안">
   <div class="band"><span class="sec">4</span><h2>제안</h2><img class="logo" src="img/logo_l.png" alt=""></div>
   <p class="msg">회장님 말씀대로 ERP부터, 의지 있는 계열사 실무자 TF로 하나씩 개선하겠습니다</p>
   <div class="body">
@@ -349,7 +375,7 @@ const cols=document.getElementById('cols');
 Object.keys(A).forEach(k=>{
   const items=W.map((w,i)=>({...w,i})).filter(w=>w.a===k);
   const col=document.createElement('div');col.className='col';
-  col.style.background=A[k].l;col.innerHTML=`<div class="ch" style="background:${A[k].c}">${A[k].n}<span>${items.length}건</span></div><div class="tl" style="grid-template-columns:1fr"></div>`;
+  col.innerHTML=`<div class="ch" style="border-top-color:${A[k].c};color:${A[k].c} !important">${A[k].n}<span>${items.length}건</span></div><div class="tl" style="grid-template-columns:1fr"></div>`;
   items.forEach(w=>{const t=document.createElement('div');t.className='tile';t.style.borderLeftColor=A[k].c;
     t.innerHTML=`<div class="n" style="background:${A[k].c}">${w.i+1}</div><h4>${w.t}</h4><p>${w.one}</p>`;
     t.onclick=()=>openPop(w.i);col.querySelector('.tl').appendChild(t);});
