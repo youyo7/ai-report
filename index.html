@@ -7,383 +7,432 @@
 <title>AI로 본 우리그룹: 문제와 해결 방향</title>
 <meta property="og:title" content="AI로 본 우리그룹: 문제와 해결 방향">
 <meta property="og:description" content="Brian Kang · 2026.12.03">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1d2330;--sub:#5b6475;--line:#e3e7ee;--bg:#f6f8fb;
-  --blue:#2563eb;--blue-l:#e8f0ff;
-  --green:#14915f;--green-l:#e4f6ee;
-  --orange:#e07a10;--orange-l:#fff1e2;
-  --purple:#7c3aed;--purple-l:#f1eaff;
-  --red:#d63a3a;--red-l:#fdeaea;
-  --gray-l:#eef1f5;
+  --ink:#222831;--sub:#5f6773;--line:#d9dde3;--soft:#f3f5f8;
+  --navy:#1f3a5f;--navy-l:#e7edf5;
+  --teal:#1f7a6d;--teal-l:#e3f2ef;
+  --amber:#b7741a;--amber-l:#fbf0e0;
+  --plum:#6b4c9a;--plum-l:#efe9f7;
+  --slate:#4a5a6e;--slate-l:#e9edf2;
+  --red:#b83a3a;--red-l:#fbeaea;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;word-break:keep-all}
-a{color:var(--blue)}
-nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-nav .in{max-width:1180px;margin:0 auto;display:flex;gap:6px;align-items:center;padding:10px 20px;overflow-x:auto}
-nav .brand{font-weight:800;margin-right:10px;white-space:nowrap}
-nav a{white-space:nowrap;text-decoration:none;color:var(--sub);font-size:14px;padding:6px 11px;border-radius:999px}
-nav a:hover,nav a.on{background:var(--ink);color:#fff}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-section{padding:56px 0 24px}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--blue)}
-h1{font-size:40px;line-height:1.25;margin:10px 0 14px}
-h2{font-size:28px;margin:6px 0 8px}
-h3{font-size:19px;margin:0 0 6px}
-.lead{font-size:18px;color:var(--sub);max-width:820px}
-.hero{padding:64px 0 30px}
-.meta{margin-top:18px;color:var(--sub);font-size:14px}
-.grid{display:grid;gap:16px}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g4{grid-template-columns:repeat(4,1fr)}
-.g2{grid-template-columns:repeat(2,1fr)}
-@media(max-width:900px){.g3,.g4,.g2{grid-template-columns:1fr}h1{font-size:30px}}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
-.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-weight:800;color:#fff;font-size:15px;margin-bottom:10px}
-.point .num{width:38px;height:38px;font-size:18px}
-.point h3{font-size:21px}
-.point p{margin:4px 0 0;color:var(--sub)}
-.c-blue{background:var(--blue)}.c-green{background:var(--green)}.c-orange{background:var(--orange)}.c-purple{background:var(--purple)}.c-red{background:var(--red)}
-.b-blue{border-top:5px solid var(--blue)}.b-green{border-top:5px solid var(--green)}.b-orange{border-top:5px solid var(--orange)}.b-purple{border-top:5px solid var(--purple)}.b-red{border-top:5px solid var(--red)}
-/* ownership */
-.own{cursor:zoom-in;width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:#fff}
-.legend{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
-.chip{font-size:13px;padding:5px 11px;border-radius:999px;font-weight:600}
-.biz{border-left:5px solid;padding:14px 16px;background:#fff;border-radius:10px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.biz b{display:block;font-size:16px}
-.biz span{font-size:14px;color:var(--sub)}
-/* project cards */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 18px}
-.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;font-family:inherit}
-.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.pj{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.pj .hd{padding:16px 18px 12px;cursor:pointer;flex:1}
-.pj .tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-block;margin-bottom:8px}
-.pj .no{font-weight:800;color:var(--sub);margin-right:6px}
-.pj h3{font-size:17px}
-.pj .one{font-size:14px;color:var(--sub);margin:4px 0 0}
-.pj .more{font-size:13px;color:var(--blue);margin-top:8px;font-weight:600}
-.pj .bd{display:none;padding:0 18px 18px;border-top:1px dashed var(--line)}
-.pj.open .bd{display:block}
-.pj.open .more{display:none}
-.row{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--gray-l);font-size:14px}
-.row:last-child{border-bottom:0}
-.row .k{font-weight:700;color:var(--sub)}
-.row.gap .k{color:var(--red)}
-.row.gap .v{color:var(--red);font-weight:600}
-.link{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;text-decoration:none;background:var(--blue-l);padding:6px 12px;border-radius:8px}
-.t-a{background:var(--blue-l);color:var(--blue)}
-.t-b{background:var(--green-l);color:var(--green)}
-.t-c{background:var(--orange-l);color:var(--orange)}
-.t-d{background:var(--purple-l);color:var(--purple)}
-/* gap diagram */
-.flow{display:grid;grid-template-columns:1fr 60px 1.15fr 60px 1fr;align-items:stretch;gap:0;margin-top:22px}
-.flow .h{font-size:13px;font-weight:800;text-align:center;padding:8px;border-radius:10px 10px 0 0}
-.flow .cell{background:#fff;border:1px solid var(--line);padding:14px;font-size:14px;border-radius:0 0 10px 10px;height:100%}
-.flow .arrow{display:flex;align-items:center;justify-content:center;font-size:26px;color:#9aa3b2}
-.flow .miss{border:2px dashed var(--red);background:var(--red-l)}
-.flow .miss li{color:var(--red);font-weight:600}
-.flow ol{margin:0;padding-left:18px}
-.flow li{margin:6px 0}
-@media(max-width:900px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);height:40px}}
-.oneline{margin-top:26px;background:var(--ink);color:#fff;border-radius:16px;padding:26px 28px}
-.oneline .lb{font-size:13px;opacity:.7;font-weight:700}
-.oneline .q{font-size:24px;font-weight:800;line-height:1.45;margin-top:6px}
-/* root causes */
-.rc .card{position:relative}
-.rc .card p{margin:6px 0 0;color:var(--sub);font-size:14px}
-.rc .ev{margin-top:10px;font-size:13px;background:var(--gray-l);border-radius:8px;padding:8px 10px;color:var(--ink)}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}
-.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
-.step .n{font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:2px 8px;display:inline-block}
-.step h3{font-size:16px;margin:10px 0 6px}
-.step p{font-size:13.5px;color:var(--sub);margin:0}
-@media(max-width:900px){.steps{grid-template-columns:1fr}}
-.who{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;margin-top:20px}
-@media(max-width:900px){.who{grid-template-columns:1fr}}
-.tf{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px}
-.tf .lead-box{background:var(--blue);color:#fff;border-radius:12px;padding:12px 20px;font-weight:800;text-align:center}
-.tf .members{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
-.tf .m{border:2px solid;border-radius:10px;padding:10px 6px;text-align:center;font-size:13px;font-weight:700;background:#fff}
-.tf .line{width:2px;height:18px;background:#9aa3b2}
-.quote{border-left:4px solid var(--blue);padding:6px 0 6px 16px;font-size:17px;font-weight:600;margin:0 0 10px}
-table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
-th{background:var(--gray-l);text-align:center;padding:10px;border:1px solid var(--line)}
-td{padding:10px;border:1px solid var(--line);vertical-align:top}
-td.c{text-align:center;font-weight:700}
-.close{background:linear-gradient(135deg,#1d2330,#2c3a5a);color:#fff;border-radius:20px;padding:34px}
-.close h2{color:#fff}
-.close .grid .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
-.close .card p{color:#cfd6e4}
-.why{display:grid;grid-template-columns:1fr 70px 1fr;gap:0;align-items:stretch;margin-top:20px}
-.why .side{background:var(--l);border:2px solid var(--c);border-radius:14px;padding:18px}
-.why .sh{font-weight:800;color:var(--c);font-size:17px;margin-bottom:6px}
-.why ol{margin:0;padding-left:20px}.why li{margin:6px 0}
-.why .vs{display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:var(--red)}
-@media(max-width:900px){.why{grid-template-columns:1fr}.why .vs{height:50px}}
-footer{color:var(--sub);font-size:13px;text-align:center;padding:40px 0}
-.modal{position:fixed;inset:0;background:rgba(10,14,22,.88);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
-.modal img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
-.modal.on{display:flex}
-.note{font-size:13px;color:var(--sub);margin-top:10px}
+html,body{margin:0;height:100%;overflow:hidden;background:#2b2f36}
+body{font-family:"Malgun Gothic","맑은 고딕","Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:var(--ink);word-break:keep-all}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;background:#fff;position:relative;transform-origin:center center;box-shadow:0 10px 40px rgba(0,0,0,.35);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;padding:0}
+.slide.on{display:block}
+/* 우리그룹 보고서 상단 밴드 */
+.band{height:74px;background:linear-gradient(180deg,#e9ebee 0%,#d6dade 100%);display:flex;align-items:center;padding:0 40px;border-bottom:1px solid #c9ced5}
+.band h2{margin:0;font-size:25px;font-weight:800;letter-spacing:-.3px}
+.band .sec{font-size:13px;color:var(--sub);font-weight:700;margin-right:14px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:3px 8px}
+.band .logo{margin-left:auto;height:18px;opacity:.85}
+.body{position:absolute;top:74px;left:0;right:0;bottom:44px;padding:20px 40px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;padding:0 40px;font-size:12px;color:var(--sub);border-top:1px solid var(--line)}
+.foot .conf{color:var(--red);font-weight:700;margin-right:12px}
+.foot .pg{margin-left:auto}
+.lead{font-size:16px;color:var(--sub);margin:0 0 14px}
+/* cover */
+.cover{background:#fff}
+.cover .top{height:10px;background:linear-gradient(90deg,var(--navy),var(--teal),var(--amber))}
+.cover .in{padding:120px 90px 0}
+.cover img{height:34px}
+.cover h1{font-size:44px;line-height:1.3;margin:46px 0 16px;font-weight:800;letter-spacing:-.5px}
+.cover .subt{font-size:19px;color:var(--sub)}
+.cover .by{position:absolute;left:90px;bottom:70px;font-size:16px;color:var(--sub)}
+.cover .by b{color:var(--ink);font-size:18px}
+.cover .hint{position:absolute;right:60px;bottom:70px;font-size:13px;color:var(--sub);background:var(--soft);padding:8px 14px;border-radius:6px}
+/* nav */
+#nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:30;background:rgba(20,24,30,.75);padding:5px;border-radius:999px}
+#nav button{border:0;background:transparent;color:#cfd5de;font-family:inherit;font-size:12.5px;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+#nav button.on{background:#fff;color:var(--ink);font-weight:700}
+.arrow{position:fixed;top:50%;transform:translateY(-50%);z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+#prev{left:14px}#next{right:14px}
+@media(max-width:900px){#nav{display:none}}
+/* work views */
+.vtabs{display:flex;gap:6px;align-items:center;margin-bottom:12px}
+.vtabs button{font-family:inherit;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 14px;font-size:13.5px;cursor:pointer;color:var(--sub)}
+.vtabs button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.vtabs .legend{margin-left:auto;display:flex;gap:10px;font-size:12.5px;color:var(--sub)}
+.vtabs .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.view{display:none}.view.on{display:block}
+/* tiles grouped by affiliate */
+.cols{display:grid;grid-template-columns:1fr 1.9fr 1fr 1fr 1.45fr;gap:10px;height:524px}
+.col{background:var(--soft);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.col .ch{font-size:14px;font-weight:800;padding:4px 2px 6px;border-bottom:3px solid;display:flex;justify-content:space-between}
+.col .ch span{font-weight:500;color:var(--sub);font-size:12px}
+.col .tl{display:grid;gap:8px}
+.tile{background:#fff;border:1px solid var(--line);border-left:4px solid;border-radius:6px;padding:10px 11px;cursor:pointer;transition:.15s}
+.tile:hover{box-shadow:0 3px 12px rgba(0,0,0,.12);transform:translateY(-1px)}
+.tile .n{font-size:12px;font-weight:800;color:var(--sub)}
+.tile h4{margin:2px 0 4px;font-size:15px}
+.tile p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.45}
+.tile .gapdot{display:inline-block;font-size:11px;font-weight:700;color:var(--red);background:var(--red-l);border-radius:3px;padding:1px 6px;margin-top:6px}
+/* table view */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--slate-l);text-align:center;padding:6px 8px;border:1px solid var(--line);font-size:12.5px}
+td{padding:5px 8px;border:1px solid var(--line);vertical-align:middle;line-height:1.4}
+td.c{text-align:center}
+td .aff{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:3px;color:#fff}
+td.gap{color:var(--red);font-weight:600}
+tr.click{cursor:pointer}tr.click:hover td{background:#fafbfc}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.shot{border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;background:#fff;position:relative}
+.shot:hover{box-shadow:0 3px 12px rgba(0,0,0,.15)}
+.shot .im{height:126px;background:#eef1f5 center top/cover no-repeat}
+.shot .cap{padding:5px 8px;font-size:12.5px;font-weight:700;display:flex;gap:6px;align-items:center;border-top:3px solid}
+.shot .cap span{font-size:11px;color:var(--sub);font-weight:500;margin-left:auto}
+.usbox{height:126px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:var(--slate-l)}
+.usbox .pills{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;padding:0 8px}
+.usbox .pills b{font-size:11px;background:#fff;border:1px solid var(--line);border-radius:3px;padding:2px 6px;color:var(--slate)}
+/* detail popup */
+#pop{position:absolute;inset:0;background:rgba(20,24,30,.55);display:none;align-items:center;justify-content:center;z-index:20}
+#pop.on{display:flex}
+#pop .box{width:860px;background:#fff;border-radius:10px;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr}
+#pop .pim{background:#eef1f5 center top/cover no-repeat;min-height:380px}
+#pop .ptx{padding:24px 26px;position:relative}
+#pop .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--sub)}
+#pop .aff{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:3px;color:#fff}
+#pop h3{margin:8px 0 14px;font-size:22px}
+#pop .r{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--soft);font-size:14px;line-height:1.5}
+#pop .r .k{font-weight:700;color:var(--sub)}
+#pop .r.g .k,#pop .r.g .v{color:var(--red);font-weight:700}
+#pop a.go{display:inline-block;margin-top:14px;background:var(--navy);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:6px}
+/* gap flow */
+.flow{display:grid;grid-template-columns:1fr 44px 1.35fr 44px 1fr;gap:0}
+.flow .hd{text-align:center;font-weight:800;font-size:15px;padding:9px;border-radius:6px 6px 0 0;color:#fff}
+.flow .ar{display:flex;align-items:center;justify-content:center;font-size:26px;color:#9aa3ae}
+.flow .rows{border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px}
+.flow .it{height:104px;padding:10px 14px;border-bottom:1px solid var(--soft);font-size:14px;display:flex;align-items:center;gap:10px;line-height:1.45}
+.flow .it:last-child{border-bottom:0}
+.flow .it .tg{flex:none;font-size:11.5px;font-weight:700;color:#fff;border-radius:3px;padding:2px 7px}
+.flow .miss .rows{border:2px dashed var(--red);background:var(--red-l)}
+.flow .miss .it{color:var(--red);font-weight:700;border-bottom-color:#f3d3d3}
+/* root */
+.big{background:var(--navy);color:#fff;border-radius:8px;padding:26px 32px;margin-bottom:16px}
+.big .s{font-size:14px;opacity:.75}
+.big .q{font-size:32px;font-weight:800;margin-top:6px;letter-spacing:-.3px}
+.env{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.envc{border:1px solid var(--line);border-top:5px solid;border-radius:8px;padding:16px 18px}
+.envc h3{margin:0 0 10px;font-size:19px;display:flex;gap:10px;align-items:center}
+.envc h3 .no{width:28px;height:28px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.envc ol{margin:0;padding-left:0;list-style:none;font-size:14px}
+.envc li{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--soft);line-height:1.45}
+.envc li b{flex:none;font-size:11.5px;color:#fff;border-radius:3px;padding:2px 7px;height:fit-content}
+/* why */
+.why{display:grid;grid-template-columns:1fr 56px 1fr;margin-bottom:16px}
+.why .side{border:2px solid;border-radius:8px;padding:14px 18px}
+.why .sh{font-weight:800;font-size:17px;margin-bottom:6px}
+.why ol{margin:0;padding-left:20px;font-size:14.5px}.why li{margin:6px 0}
+.why .vs{display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:var(--red)}
+/* solve */
+.pair{display:grid;grid-template-columns:1fr 50px 1.45fr;align-items:stretch;margin-bottom:14px}
+.pair .p{border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14.5px}
+.pair .p .t{font-size:12px;font-weight:800;margin-bottom:4px}
+.pair .p h4{margin:0;font-size:17px}
+.pair .ar{display:flex;align-items:center;justify-content:center;font-size:26px;color:#9aa3ae}
+.chain{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.chain span{font-size:13px;font-weight:700;border-radius:4px;padding:5px 10px;color:#fff}
+.chain i{font-style:normal;color:#9aa3ae;align-self:center}
+.tfmini{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tfmini .lead-b{background:var(--navy);color:#fff;font-weight:800;border-radius:4px;padding:6px 12px;font-size:13px}
+.tfmini .m{border:2px solid;border-radius:4px;padding:4px 10px;font-size:12.5px;font-weight:700}
+.bottomline{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+.bottomline div{background:var(--soft);border-radius:8px;padding:12px 16px;font-size:15px;font-weight:700}
+.bottomline div span{display:block;font-size:12px;color:var(--sub);font-weight:500;margin-bottom:2px}
+/* propose */
+.prop{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+.prop .c{border:1px solid var(--line);border-top:6px solid;border-radius:8px;padding:22px 22px;height:300px}
+.prop .c .no{width:40px;height:40px;border-radius:50%;color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.prop .c h3{font-size:21px;margin:16px 0 10px}
+.prop .c p{font-size:14.5px;color:var(--sub);line-height:1.6;margin:0}
+.closing{margin-top:20px;text-align:center;font-size:20px;font-weight:800;color:var(--navy)}
+/* appendix */
+.own{display:block;max-height:560px;max-width:100%;margin:0 auto;border:1px solid var(--line);cursor:zoom-in}
+.zoom{position:fixed;inset:0;background:rgba(10,14,22,.9);display:none;align-items:center;justify-content:center;z-index:60;cursor:zoom-out;padding:20px}
+.zoom.on{display:flex}.zoom img{max-width:100%;max-height:100%;background:#fff}
+.big{padding:30px 36px;margin-bottom:22px}.big .s{font-size:16px}.big .q{font-size:38px}
+.envc{padding:20px 24px}.envc h3{font-size:22px;margin-bottom:12px}.envc ol{font-size:16.5px}.envc li{padding:12px 0}.envc li b{font-size:13px}
+.why{margin:10px 0 24px}.why .side{padding:20px 24px}.why .sh{font-size:20px}.why ol{font-size:17px}.why li{margin:10px 0}
+.s-why table{font-size:15.5px}.s-why th{font-size:15px;padding:10px}.s-why td{padding:12px 10px}
+.pair{margin-bottom:24px}.pair .p{padding:24px 24px}.pair .p .t{font-size:14px;margin-bottom:6px}.pair .p h4{font-size:22px;line-height:1.4}
+.chain{margin-top:14px}.chain span{font-size:15px;padding:7px 13px}.tfmini{margin-top:14px}.tfmini .lead-b{font-size:15px;padding:8px 14px}.tfmini .m{font-size:14px;padding:6px 12px}
+.bottomline{margin-top:10px}.bottomline div{font-size:19px;padding:20px 24px}.bottomline div span{font-size:13px}
+.prop .c{height:390px;padding:28px 28px}.prop .c h3{font-size:25px;margin:22px 0 14px}.prop .c p{font-size:17px;line-height:1.7}
+.closing{margin-top:34px;font-size:25px}
+.lead{font-size:17px}
+.flow .it{height:112px;font-size:15px}
 </style>
 </head>
 <body>
+<div id="nav"></div>
+<button class="arrow" id="prev" aria-label="이전">‹</button>
+<button class="arrow" id="next" aria-label="다음">›</button>
 
-<nav><div class="in">
-  <span class="brand">AI로 본 우리그룹</span>
-  <a href="#s0">0. 오늘 드릴 말씀</a>
-  <a href="#s1">1. 우리그룹 지금</a>
-  <a href="#s2">2. AI로 해본 것</a>
-  <a href="#s3">3. 공통으로 보인 갭</a>
-  <a href="#s4">4. 근본 문제</a>
-  <a href="#s4b">4-2. 왜 이럴까</a>
-  <a href="#s5">5. 해결 방향</a>
-  <a href="#s6">6. 제안</a>
-</div></nav>
+<div id="viewport"><div id="stage">
 
-<div class="wrap">
-
-<!-- HERO -->
-<section class="hero" id="s0">
-  <div class="kicker">AI 미팅 · 2026.12.03 · Brian Kang</div>
-  <h1>AI로 만들어 보니 보인 것:<br>도구가 아니라 '문제 정의'와 '사람'이 비어 있다</h1>
-  <p class="lead">최근 AI로 우리그룹 여러 업무를 직접 만들어 보고 개선해 봤습니다. 결과물은 빠르게 나왔지만, 실제로 쓰이고 회사가 바뀌는 데에는 다른 것이 필요했습니다. 오늘은 그 경험을 바탕으로 근본 문제와 해결 방향을 말씀드리고, 왜 이런 일이 반복되는지(사람의 문제인지, 조직의 문제인지)도 함께 이야기 나누고 싶습니다.</p>
-
-  <div class="grid g3 point" style="margin-top:28px">
-    <div class="card b-blue"><span class="num c-blue">1</span><h3>회사 상황을 알고, 개선하고 싶습니다</h3><p>US법인·바이오·하루틴·조명까지 실무를 직접 다루며 어디가 막히는지 봐 왔습니다.</p></div>
-    <div class="card b-green"><span class="num c-green">2</span><h3>AI 예산이 필요합니다</h3><p>한 번 만들고 끝이 아니라, 계속 쓰고 고치려면 도구·서버를 위한 예산이 있어야 합니다.</p></div>
-    <div class="card b-orange"><span class="num c-orange">3</span><h3>제가 주도하고, 의지 있는 실무자와 TF로</h3><p>돈만 있다고 되는 문제가 아닙니다. 부서별로 하나씩 개선하면 못 할 게 없습니다.</p></div>
+<!-- 1 표지 -->
+<section class="slide cover" data-t="표지">
+  <div class="top"></div>
+  <div class="in">
+    <img src="img/logo_l.png" alt="WOOREE">
+    <h1>AI로 직접 해 보니 보인 것<br>도구는 있다. 좋은 결과물이 나올 환경이 없다.</h1>
+    <div class="subt">최근 AI 작업 11가지 · 근본 문제 · 해결 방향과 제안</div>
   </div>
+  <div class="by"><b>Brian Kang</b><br>2026. 12. 03</div>
+  <div class="hint">→ 키 또는 오른쪽 버튼으로 넘기기</div>
 </section>
 
-<!-- 1. 우리그룹 -->
-<section id="s1">
-  <div class="kicker">1. 우리그룹 지금</div>
-  <h2>지분구조와 사업 흐름</h2>
-  <p class="lead">그림을 누르면 크게 볼 수 있습니다. (기준 2026.06.30)</p>
-  <img class="own" src="img/ownership.jpg" alt="WOOREE 그룹 지분구조도" onclick="openModal(this.src)">
-  <div class="grid g4" style="margin-top:18px">
-    <div class="biz" style="border-left-color:var(--blue)"><b>우리ENT (우리조명)</b><span>조명 · 2027 창립 60주년, 강남 신사옥 이전</span></div>
-    <div class="biz" style="border-left-color:var(--green)"><b>그린사이언스 → 우리바이오 → 하루틴</b><span>원료 → OEM·ODM 제조 → 완제품 브랜드</span></div>
-    <div class="biz" style="border-left-color:var(--orange)"><b>뉴옵틱스 · 라이텍</b><span>산하 8개 법인, 형광체 등 무역</span></div>
-    <div class="biz" style="border-left-color:var(--purple)"><b>US 법인</b><span>Litech · SONAGI · Emberson · Haroutine US</span></div>
-  </div>
-</section>
-
-<!-- 2. 프로젝트 -->
-<section id="s2">
-  <div class="kicker">2. AI로 해본 것</div>
-  <h2>최근 AI로 직접 만들고 개선한 12가지</h2>
-  <p class="lead">카드를 누르면 배경, 해본 것, 보인 갭이 열립니다. 빨간 글씨가 이번 미팅의 핵심입니다.</p>
-  <div class="filters" id="filters">
-    <button class="on" data-f="all">전체</button>
-    <button data-f="a">A. 윗선 지시로 시작</button>
-    <button data-f="b">B. 바이오 계열</button>
-    <button data-f="c">C. 하루틴</button>
-    <button data-f="d">D. 내 업무 자동화</button>
-  </div>
-  <div class="grid g3" id="pjs" style="align-items:start"></div>
-  <div style="margin-top:14px"><button onclick="toggleAll()" style="border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-family:inherit">카드 전부 열기 / 닫기</button></div>
-</section>
-
-<!-- 3. 갭 -->
-<section id="s3">
-  <div class="kicker">3. 공통으로 보인 갭</div>
-  <h2>만드는 것과 실제로 바뀌는 것 사이</h2>
-  <p class="lead">AI 덕분에 '결과물'은 며칠이면 나옵니다. 그런데 지시와 결과물 사이에 빠진 고리가 매번 같았습니다.</p>
-  <div class="flow">
-    <div><div class="h" style="background:var(--blue-l);color:var(--blue)">지시 · 목적</div>
-      <div class="cell"><ol>
-        <li>조명: 온라인으로 잘 팔아보자</li>
-        <li>바이오: 견적을 빨리 내자</li>
-        <li>하루틴: 광고비 없이 광고하자</li>
-        <li>재고 회의: 재고를 처리하자</li>
-      </ol></div></div>
-    <div class="arrow">→</div>
-    <div><div class="h" style="background:var(--red);color:#fff">빠진 고리</div>
-      <div class="cell miss"><ol>
-        <li>조명 산업에서 잘 되는 곳을 찾고 벤치마킹하는 고민 없이, 예시 홈페이지처럼 촬영해 보기</li>
-        <li>실제 병목이 무엇인지 문제 정의 없음, 위에서 필요성을 못 느끼니 실사용 생각 없음</li>
-        <li>하루틴을 본질적으로 어떻게 알릴지 고민 부족, 외주에 익숙해 내부에서 풀 생각 부족</li>
-        <li>왜 쌓였는지, 누가 책임지는지 없이 처분 방안만 논의</li>
-      </ol></div></div>
-    <div class="arrow">→</div>
-    <div><div class="h" style="background:var(--green-l);color:var(--green)">결과물</div>
-      <div class="cell"><ol>
-        <li>장수램프 상세페이지 샘플 + 소개 영상</li>
-        <li>견적도우미 (quote.wrbio.co.kr)</li>
-        <li>AI 영상 예시 · 공모전 홍보 영상</li>
-        <li>회의록 (meeting.wrbio.co.kr)</li>
-      </ol></div></div>
-  </div>
-</section>
-
-<!-- 4. 근본 문제 -->
-<section id="s4">
-  <div class="kicker">4. 근본 문제</div>
-  <h2>도구는 이제 문제가 아닙니다</h2>
-  <div class="grid g4 rc" style="margin-top:18px">
-    <div class="card b-red"><span class="num c-red">1</span><h3>문제 정의가 없다</h3><p>무엇이 진짜 병목인지 정하지 않고 '무엇을 만들지'부터 정합니다.</p><div class="ev">견적도우미, 조명 리뉴얼</div></div>
-    <div class="card b-orange"><span class="num c-orange">2</span><h3>쓰게 만드는 주인이 없다</h3><p>위에서 필요성을 느끼지 않으면 실무에서 쓰이지 않습니다.</p><div class="ev">견적도우미</div></div>
-    <div class="card b-purple"><span class="num c-purple">3</span><h3>외주에 익숙하다</h3><p>계속된 agency 외주화로 내부에서 해결하려는 생각이 약합니다.</p><div class="ev">하루틴 광고·공모전</div></div>
-    <div class="card b-blue"><span class="num c-blue">4</span><h3>원인과 책임이 추적되지 않는다</h3><p>회의와 보고가 현황과 결론만 남기고, 원인·책임·후속 결과가 이어지지 않습니다.</p><div class="ev">재고 회의, 실적 사유 '수주 이월'</div></div>
-  </div>
-  <div class="oneline">
-    <div class="lb">한 줄 정의 (초안)</div>
-    <div class="q">만드는 것은 AI가 합니다.<br>비어 있는 것은 '무엇이 진짜 문제인지' 정의하고, 끝까지 쓰게 만드는 사람입니다.</div>
-  </div>
-</section>
-
-<!-- 4-2. 왜 이럴까 -->
-<section id="s4b">
-  <div class="kicker">4-2. 함께 생각해 볼 것</div>
-  <h2>그럼 왜 이럴까요? 사람의 문제일까, 조직의 문제일까</h2>
-  <p class="lead">같은 장면이 계열사와 업무를 가리지 않고 반복된다면, 개인 탓만으로 보기는 어렵습니다. 오늘 사장님과 같이 이야기해 보고 싶은 부분입니다.</p>
-  <div class="why">
-    <div class="side" style="--c:var(--orange);--l:var(--orange-l)">
-      <div class="sh">사람의 문제라면</div>
-      <ol>
-        <li>문제를 정의하고 끝까지 끌고 갈 사람이 부족하다</li>
-        <li>새로운 방식을 배우고 바꾸려는 의지가 약하다</li>
-        <li>외주에 맡기는 것이 익숙해졌다</li>
-      </ol>
+<!-- 2 작업 -->
+<section class="slide" data-t="1. 최근 AI 작업">
+  <div class="band"><span class="sec">1</span><h2>최근 AI로 직접 만들고 개선한 11가지</h2><img class="logo" src="img/logo_l.png" alt=""></div>
+  <div class="body">
+    <div class="vtabs">
+      <button class="on" data-v="v1">계열사별 보기</button>
+      <button data-v="v2">한 장 표</button>
+      <button data-v="v3">실제 화면</button>
+      <div class="legend" id="legend"></div>
     </div>
-    <div class="vs">?</div>
-    <div class="side" style="--c:var(--blue);--l:var(--blue-l)">
-      <div class="sh">조직의 문제라면</div>
-      <ol>
-        <li>개선해도 평가나 보상으로 돌아오지 않는다</li>
-        <li>권한과 책임이 분명하지 않아, 원인을 따지기보다 넘어간다</li>
-        <li>위에서 필요성을 정하지 않으면 실무는 움직일 이유가 없다</li>
-      </ol>
+    <div class="view on" id="v1"><div class="cols" id="cols"></div></div>
+    <div class="view" id="v2"><table id="tbl"></table></div>
+    <div class="view" id="v3"><div class="gal" id="gal"></div></div>
+  </div>
+  <div id="pop"><div class="box"><div class="pim" id="pim"></div><div class="ptx" id="ptx"></div></div></div>
+  <div class="foot"><span class="conf">대외비</span>항목을 누르면 상세가 열립니다<span class="pg"></span></div>
+</section>
+
+<!-- 3 갭 -->
+<section class="slide" data-t="2. 공통으로 보인 갭">
+  <div class="band"><span class="sec">2</span><h2>공통으로 보인 갭: 목적과 결과물 사이에 빠진 것</h2><img class="logo" src="img/logo_l.png" alt=""></div>
+  <div class="body">
+    <p class="lead">결과물은 AI로 만들 수 있었습니다. 그런데 매번 같은 고리가 비어 있었습니다.</p>
+    <div class="flow">
+      <div><div class="hd" style="background:var(--navy)">목적</div><div class="rows">
+        <div class="it"><span class="tg" style="background:var(--amber)">조명</span>온라인으로 잘 팔아보자</div>
+        <div class="it"><span class="tg" style="background:var(--teal)">바이오</span>견적을 빨리, 제대로 내자</div>
+        <div class="it"><span class="tg" style="background:var(--plum)">하루틴</span>광고비 없이 광고할 방법을 찾자</div>
+        <div class="it"><span class="tg" style="background:var(--teal)">바이오</span>종합 재고를 처리하자</div>
+      </div></div>
+      <div class="ar">→</div>
+      <div class="miss"><div class="hd" style="background:var(--red)">빠진 것</div><div class="rows">
+        <div class="it">조명 산업에서 잘 되는 곳을 찾아 벤치마킹하는 고민 없이, 예시 홈페이지처럼 촬영해 보기에 머무름</div>
+        <div class="it">실제 병목이 무엇인지 문제 정의가 없고, 위에서 필요성을 못 느끼니 실제로 쓰려는 생각이 없음</div>
+        <div class="it">하루틴을 본질적으로 어떻게 알릴지 고민이 부족하고, 외주에 익숙해 내부에서 해결할 생각이 부족</div>
+        <div class="it">왜 쌓였는지, 누가 책임지는지 없이 처분 방안만 논의하고 끝남</div>
+      </div></div>
+      <div class="ar">→</div>
+      <div><div class="hd" style="background:var(--slate)">AI로 만든 결과물</div><div class="rows">
+        <div class="it">장수램프 상세페이지 샘플 + 소개 영상</div>
+        <div class="it">견적도우미 (quote.wrbio.co.kr)</div>
+        <div class="it">AI 영상 예시 · 공모전 홍보 영상</div>
+        <div class="it">회의록 (meeting.wrbio.co.kr)</div>
+      </div></div>
     </div>
   </div>
-  <div class="card b-green" style="margin-top:16px">
-    <h3>성과금 같은 구조가 필요할까?</h3>
-    <p style="color:var(--sub);margin:4px 0 12px;font-size:15px">의지 있는 사람이 개선했을 때 그것이 인정받는 구조가 없다면, 의지는 오래가지 않습니다.</p>
+  <div class="foot"><span class="conf">대외비</span><span class="pg"></span></div>
+</section>
+
+<!-- 4 근본 문제 -->
+<section class="slide" data-t="3. 근본 문제">
+  <div class="band"><span class="sec">3</span><h2>근본 문제</h2><img class="logo" src="img/logo_l.png" alt=""></div>
+  <div class="body">
+    <div class="big"><div class="s">AI로 시간과 비용은 줄일 수 있습니다. 하지만 목적은 좋은 결과물입니다.</div><div class="q">도구는 있다. 좋은 결과물이 나올 환경이 없다.</div></div>
+    <div class="env">
+      <div class="envc" style="border-top-color:var(--red)">
+        <h3><span class="no" style="background:var(--red)">1</span>문제와 나아갈 방향이 정의되지 않는다</h3>
+        <ol>
+          <li><b style="background:var(--amber)">조명</b>무엇으로 잘 팔지 정하지 않고, 예시처럼 만들어 보기부터 시작</li>
+          <li><b style="background:var(--teal)">바이오</b>견적의 실제 병목이 무엇인지 정의 없이 도구부터</li>
+          <li><b style="background:var(--plum)">하루틴</b>하루틴을 어떻게 알릴지보다 돈 안 드는 방법부터</li>
+          <li><b style="background:var(--teal)">바이오</b>재고 회의가 원인·책임 없이 처분 방안으로 끝남</li>
+        </ol>
+      </div>
+      <div class="envc" style="border-top-color:var(--navy)">
+        <h3><span class="no" style="background:var(--navy)">2</span>같이 고민하고 판단할 사람이 없다</h3>
+        <ol>
+          <li><b style="background:var(--teal)">바이오</b>위에서 필요성을 느끼지 않으니, 실무도 쓸 생각이 없음</li>
+          <li><b style="background:var(--plum)">하루틴</b>계속된 agency 외주화로 내부에서 풀어 볼 생각이 약해짐</li>
+          <li><b style="background:var(--slate)">공통</b>만들어 가도 "무엇이 더 나은지" 함께 따져 줄 상대가 없음</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="conf">대외비</span><span class="pg"></span></div>
+</section>
+
+<!-- 5 왜 -->
+<section class="slide s-why" data-t="4. 왜 이럴까">
+  <div class="band"><span class="sec">4</span><h2>왜 이럴까요? 사람의 문제일까, 조직의 문제일까</h2><img class="logo" src="img/logo_l.png" alt=""></div>
+  <div class="body">
+    <p class="lead">계열사와 업무를 가리지 않고 같은 장면이 반복된다면, 개인 탓만으로 보기는 어렵습니다. 오늘 함께 이야기 나누고 싶은 부분입니다.</p>
+    <div class="why">
+      <div class="side" style="border-color:var(--amber);background:var(--amber-l)">
+        <div class="sh" style="color:var(--amber)">사람의 문제라면</div>
+        <ol><li>문제를 정의하고 끝까지 끌고 갈 사람이 부족하다</li><li>새로운 방식으로 바꾸려는 의지가 약하다</li><li>외주에 맡기는 것이 익숙해졌다</li></ol>
+      </div>
+      <div class="vs">?</div>
+      <div class="side" style="border-color:var(--navy);background:var(--navy-l)">
+        <div class="sh" style="color:var(--navy)">조직의 문제라면</div>
+        <ol><li>좋은 결과물을 만들어도 평가·보상으로 돌아오지 않는다</li><li>권한과 책임이 분명하지 않아, 원인을 따지기보다 넘어간다</li><li>위에서 방향을 정하지 않으면 실무는 움직일 이유가 없다</li></ol>
+      </div>
+    </div>
     <table>
-      <tr><th style="width:60px">No</th><th>토론 거리</th></tr>
-      <tr><td class="c">1</td><td>개선으로 줄어든 시간·비용·재고를 숫자로 확인하고, 그 일부를 해당 팀에 돌려주는 방식이 맞을까</td></tr>
-      <tr><td class="c">2</td><td>돈보다 먼저 필요한 것은 권한과 인정(평가 반영)일까</td></tr>
-      <tr><td class="c">3</td><td>TF 참여 자체를 평가에 반영해, 의지 있는 실무자가 손해 보지 않게 할 수 있을까</td></tr>
+      <tr><th style="width:56px">No</th><th>성과금 같은 구조가 필요할까? (토론 거리)</th></tr>
+      <tr><td class="c">1</td><td>좋은 결과물을 만든 사람과 팀이 실제로 인정받는 구조(평가·성과금)가 있어야 의지가 오래갈까</td></tr>
+      <tr><td class="c">2</td><td>돈보다 먼저 필요한 것은 권한과, 함께 판단해 주는 윗선일까</td></tr>
+      <tr><td class="c">3</td><td>TF 참여를 평가에 반영해, 의지 있는 실무자가 손해 보지 않게 할 수 있을까</td></tr>
     </table>
   </div>
+  <div class="foot"><span class="conf">대외비</span><span class="pg"></span></div>
 </section>
 
-<!-- 5. 해결 -->
-<section id="s5">
-  <div class="kicker">5. 해결 방향</div>
-  <h2>회장님 말씀대로 ERP부터: 권한을 주고, 전부 분석시키고, 부서별로 하나씩</h2>
-  <div class="steps">
-    <div class="step"><span class="n c-blue">STEP 1</span><h3>권한</h3><p>ERP(uniERP 등)와 부서 자료에 AI가 접근할 수 있는 권한</p></div>
-    <div class="step"><span class="n c-green">STEP 2</span><h3>전부 분석</h3><p>부서별 업무·데이터 흐름을 AI로 전수 분석</p></div>
-    <div class="step"><span class="n c-orange">STEP 3</span><h3>병목 정의</h3><p>실무 담당자와 함께 '무엇이 진짜 문제인지' 먼저 정의</p></div>
-    <div class="step"><span class="n c-purple">STEP 4</span><h3>하나씩 개선</h3><p>작게 만들어 실제 업무에 써 보고 고치기</p></div>
-    <div class="step"><span class="n c-red">STEP 5</span><h3>확산</h3><p>된 것부터 다른 부서·계열사로 넓히기</p></div>
-  </div>
-
-  <div class="who">
-    <div class="card">
-      <h3 style="margin-bottom:12px">누가 할 수 있나?</h3>
-      <p class="quote">"무엇이 나은지 생각할 수 있는 사람"</p>
-      <p style="color:var(--sub);font-size:15px;margin:0">AI는 시키는 것을 빠르게 만들지만, 무엇을 만들지와 무엇이 나은지는 회사 상황을 아는 사람이 판단해야 합니다. 돈만 있다고 되는 문제가 아닙니다.</p>
+<!-- 6 해결 -->
+<section class="slide" data-t="5. 해결 방향">
+  <div class="band"><span class="sec">5</span><h2>해결 방향: 환경 문제별로 하나씩</h2><img class="logo" src="img/logo_l.png" alt=""></div>
+  <div class="body">
+    <div class="pair">
+      <div class="p" style="border-left:5px solid var(--red)"><div class="t" style="color:var(--red)">환경 문제 1</div><h4>문제와 나아갈 방향이 정의되지 않는다</h4></div>
+      <div class="ar">→</div>
+      <div class="p" style="border-left:5px solid var(--teal)"><div class="t" style="color:var(--teal)">해결 1 · 회장님 말씀대로 ERP 개선부터</div><h4>권한을 주고 전부 분석시켜, 부서별 병목과 방향을 먼저 정의</h4>
+        <div class="chain"><span style="background:var(--navy)">권한</span><i>→</i><span style="background:var(--teal)">전부 분석</span><i>→</i><span style="background:var(--amber)">병목·방향 정의</span><i>→</i><span style="background:var(--plum)">부서별 하나씩 개선</span></div></div>
     </div>
-    <div class="card tf">
-      <div class="lead-box">주도: Brian Kang (전략기획팀)<br><span style="font-weight:500;font-size:13px">회사 상황 파악 · 문제 정의 · AI 구현</span></div>
-      <div class="line"></div>
-      <div class="members">
-        <div class="m" style="border-color:var(--blue);color:var(--blue)">부서 A<br>의지 있는 실무자</div>
-        <div class="m" style="border-color:var(--green);color:var(--green)">부서 B<br>의지 있는 실무자</div>
-        <div class="m" style="border-color:var(--orange);color:var(--orange)">부서 C<br>의지 있는 실무자</div>
-        <div class="m" style="border-color:var(--purple);color:var(--purple)">…</div>
-      </div>
-      <div style="font-size:13px;color:var(--sub)">TF: 실무 담당자 중 개선 의지가 있는 사람과 함께</div>
+    <div class="pair">
+      <div class="p" style="border-left:5px solid var(--navy)"><div class="t" style="color:var(--navy)">환경 문제 2</div><h4>같이 고민하고 판단할 사람이 없다</h4></div>
+      <div class="ar">→</div>
+      <div class="p" style="border-left:5px solid var(--teal)"><div class="t" style="color:var(--teal)">해결 2 · 누가 할 수 있나: 무엇이 나은지 생각할 수 있는 사람</div><h4>제가 주도하고, 실무 담당자 중 의지 있는 사람들과 TF</h4>
+        <div class="tfmini"><span class="lead-b">Brian Kang (주도)</span><span style="color:#9aa3ae">+</span><span class="m" style="border-color:var(--teal);color:var(--teal)">바이오 실무자</span><span class="m" style="border-color:var(--plum);color:var(--plum)">하루틴 실무자</span><span class="m" style="border-color:var(--amber);color:var(--amber)">조명 실무자</span><span class="m" style="border-color:var(--slate);color:var(--slate)">…</span></div></div>
+    </div>
+    <div class="bottomline">
+      <div><span>전제</span>돈만 있다고 되는 문제가 아닙니다</div>
+      <div><span>방식</span>의지 있는 사람들과 하나씩 개선해 나가면 못 할 게 없습니다</div>
     </div>
   </div>
+  <div class="foot"><span class="conf">대외비</span><span class="pg"></span></div>
 </section>
 
-<!-- 6. 제안 -->
-<section id="s6">
-  <div class="close">
-    <div class="kicker" style="color:#9fc0ff">6. 제안</div>
-    <h2>오늘 드리는 말씀</h2>
-    <div class="grid g3" style="margin-top:18px">
-      <div class="card"><span class="num c-blue">1</span><h3>회사 상황을 알고 개선하고 싶은 사람</h3><p>이미 여러 계열사 업무를 AI로 직접 바꿔 보고 있습니다.</p></div>
-      <div class="card"><span class="num c-green">2</span><h3>AI 예산</h3><p>도구 구독, 영상·이미지 생성, 상시 서버 등 계속 쓰기 위한 예산</p></div>
-      <div class="card"><span class="num c-orange">3</span><h3>제가 주도하는 TF</h3><p>ERP부터 권한을 받아 분석하고, 의지 있는 실무자와 부서별로 하나씩 개선</p></div>
+<!-- 7 제안 -->
+<section class="slide" data-t="6. 제안">
+  <div class="band"><span class="sec">6</span><h2>오늘 드리는 말씀</h2><img class="logo" src="img/logo_l.png" alt=""></div>
+  <div class="body">
+    <div class="prop">
+      <div class="c" style="border-top-color:var(--navy)"><div class="no" style="background:var(--navy)">1</div><h3>회사 상황을 알고, 개선하고 싶습니다</h3><p>조명, 바이오, 하루틴, US 법인까지 직접 다루며 어디서 막히는지 봐 왔고, 이미 AI로 바꿔 보고 있습니다.</p></div>
+      <div class="c" style="border-top-color:var(--teal)"><div class="no" style="background:var(--teal)">2</div><h3>AI 예산이 필요합니다</h3><p>한 번 만들고 끝나는 것이 아니라, 계속 쓰고 고쳐 좋은 결과물로 만들려면 도구와 운영을 위한 예산이 있어야 합니다.</p></div>
+      <div class="c" style="border-top-color:var(--amber)"><div class="no" style="background:var(--amber)">3</div><h3>제가 주도하는 TF로 하나씩</h3><p>ERP부터 권한을 받아 분석하고, 의지 있는 실무자와 부서별로 병목을 정의해 하나씩 개선하겠습니다.</p></div>
     </div>
+    <div class="closing">도구는 준비됐습니다. 좋은 결과물이 나올 환경을 함께 만들고 싶습니다.</div>
   </div>
+  <div class="foot"><span class="conf">대외비</span><span class="pg"></span></div>
 </section>
 
-<footer>우리그룹 · 전략기획팀 Brian Kang · 2026.12.03</footer>
-</div>
+<!-- 8 부록 -->
+<section class="slide" data-t="부록">
+  <div class="band"><span class="sec">부록</span><h2>WOOREE 그룹 지분구조도</h2><img class="logo" src="img/logo_l.png" alt=""></div>
+  <div class="body" style="padding-top:12px">
+    <img class="own" src="img/ownership.jpg" alt="지분구조도" onclick="document.getElementById('zoom').classList.add('on')">
+  </div>
+  <div class="foot"><span class="conf">대외비</span>기준 2026.06.30 · 그림을 누르면 크게 보입니다<span class="pg"></span></div>
+</section>
 
-<div class="modal" id="modal" onclick="this.classList.remove('on')"><img id="modalImg" alt=""></div>
+</div></div>
+<div class="zoom" id="zoom" onclick="this.classList.remove('on')"><img src="img/ownership.jpg" alt=""></div>
 
 <script>
-const P=[
- {g:'a',t:'우리조명 몰 리뉴얼 샘플',one:'장수램프 몰 제품으로 Nordstrom형 상세페이지와 소개 영상',
-  bg:'사장님: 조명을 온라인으로 잘 팔아보자',did:'장수램프 몰 제품으로 사진 갤러리 안에 소개 영상이 들어가는 상세페이지 샘플 3종, 촬영본 편집 영상',
-  gap:'필요한 건 조명 산업에서 잘 되는 곳을 찾아 벤치마킹하는 것인데, 실제 진행은 사장님이 준 예시 홈페이지처럼 촬영해 보기에 머무름',
-  link:'https://youyo7.github.io/jangsu-sample/'},
- {g:'a',t:'1층 로비 LED 영상',one:'강남 신사옥 초와이드 LED Wall용 영상 시험',
-  bg:'회장님: 1층 LED에 틀 영상 알아보기',did:'도면 기준 시안, 엘리베이터 개구부를 살린 실사 폭포 영상 시험 (AI 영상 생성)',gap:'',link:''},
- {g:'a',t:'우리그룹 홈페이지 시안 비교',one:'외부 시안 4종을 한 웹에서 바로 비교',
-  bg:'홈페이지 시안 검토 (강연준 차장)',did:'시안 4종을 1~4 버튼으로 전환해 보는 비교 웹 → 사장님이 1번 선택',gap:'',
-  link:'https://youyo7.github.io/wooree-homepage-sample/'},
- {g:'a',t:'2027 달력 표지',one:'달력 표지 이미지를 인쇄용 고해상도로',
-  bg:'2027 우리그룹 달력 제작',did:'표지 이미지 AI 업스케일로 인쇄 해상도 확보',gap:'',link:''},
- {g:'b',t:'우리바이오 견적도우미',one:'과거 견적 2,240건 기반 견적 작성 웹 프로그램',
+const A={
+ jo:{n:'조명',c:'var(--amber)'},
+ bio:{n:'바이오',c:'var(--teal)'},
+ haru:{n:'하루틴',c:'var(--plum)'},
+ us:{n:'US 법인',c:'var(--slate)'},
+ grp:{n:'그룹',c:'var(--navy)'}
+};
+const W=[
+ {a:'jo',t:'우리조명 몰 리뉴얼',one:'장수램프 몰 제품으로 소개 영상이 들어간 상세페이지 샘플',
+  bg:'조명을 온라인으로 잘 팔아보자 (사장님)',did:'장수램프 몰 제품으로 사진 갤러리 안에 소개 영상이 들어가는 상세페이지 샘플 3종, 촬영본 편집 영상',
+  gap:'조명 산업에서 잘 되는 곳을 찾아 벤치마킹하는 고민 없이, 사장님이 준 예시 홈페이지처럼 촬영해 보기에 머무름',img:'th_jangsu.jpg',link:'https://youyo7.github.io/jangsu-sample/'},
+ {a:'bio',t:'우리바이오 견적도우미',one:'과거 견적 2,240건 기반 견적 작성 웹 프로그램',
   bg:'영업 견적 작성이 오래 걸리고, 가견적이 나가는 문제',did:'과거 견적 검색·복제, 배합비·단가 수정, 국문·영문 견적서 엑셀·PDF 출력, 아이디 로그인',
-  gap:'실제 병목이 무엇인지 문제 정의가 없었고, 위에서 필요성을 느끼지 않으니 실제로 쓰려는 생각이 없음',
-  link:'https://quote.wrbio.co.kr'},
- {g:'b',t:'바이오 계열 재고 회의록',one:'51분 녹음 → 화자 5명 구분, 안건 9건·할 일 6건',
-  bg:'그린사이언스·우리바이오·하루틴 종합 재고 회의 (11/26)',did:'녹음을 목소리별로 나누고 안건·결론·할 일 정리, 발언마다 녹음 재생',
-  gap:'현황 보고와 처분 방안 위주로, 왜 쌓였는지와 누가 책임지는지 없이 끝남',
-  link:'https://meeting.wrbio.co.kr'},
- {g:'b',t:'우리바이오 실적분석 개선안',one:'계획대비 사유 체계: 사유코드 16개, 확도 4단계, 이월관리',
-  bg:'매월 실적 사유가 "수주 이월"로만 끝남',did:'8월 자료 기준 보고 시트·사유입력·이월관리 시트 설계 (2026.10.15)',
-  gap:'',link:''},
- {g:'b',t:'우리바이오 OEM 홍보 사이트',one:'공개 데이터로 만든 제조 실적 사이트 시안',
-  bg:'OEM·ODM 고객 유치',did:'식약처 공개 신고 데이터 중 우리바이오 제조 제품을 모아 원료·제형별로 찾아보는 시안',gap:'',
-  link:'https://oem.wrbio.co.kr'},
- {g:'c',t:'하루틴 AI 공모전 · 바이럴 영상',one:'AI 영상 예시, 공모전 홍보 영상, 유사 사례 보고서',
+  gap:'실제 병목이 무엇인지 문제 정의가 없고, 위에서 필요성을 느끼지 않으니 실제로 쓰려는 생각이 없음',img:'th_quote.jpg',link:'https://quote.wrbio.co.kr'},
+ {a:'bio',t:'바이오 계열 재고 회의록',one:'51분 녹음 → 화자 5명 구분, 안건 9건·할 일 6건',
+  bg:'그린사이언스·우리바이오·하루틴 종합 재고 회의 (11/26)',did:'녹음을 목소리별로 나누고 안건·결론·할 일을 정리, 발언마다 녹음 바로 재생',
+  gap:'현황 보고와 처분 방안 위주로, 왜 쌓였는지와 누가 책임지는지 없이 끝남',img:'th_meeting.jpg',link:'https://meeting.wrbio.co.kr'},
+ {a:'bio',t:'우리바이오 실적분석 개선안',one:'사유코드 16개 · 확도 4단계 · 이월관리 시트',
+  bg:'매월 계획대비 실적 사유가 "수주 이월"로만 끝남',did:'8월 자료 기준 보고 시트, 사유입력·이월관리 시트, 요약 분석표 5종 설계 (2026.10.15)',gap:'',img:'th_bio.jpg',link:''},
+ {a:'bio',t:'우리바이오 OEM 홍보 사이트',one:'공개 데이터로 만든 제조 실적 사이트 시안',
+  bg:'OEM·ODM 고객 유치',did:'식약처 공개 신고 데이터 중 우리바이오 제조 제품 998개를 원료·제형별로 찾아보는 시안',gap:'',img:'th_oem.jpg',link:'https://oem.wrbio.co.kr'},
+ {a:'haru',t:'하루틴 AI 공모전 · 영상',one:'AI 영상 예시, 공모전 홍보 영상, 유사 사례 보고서',
   bg:'올해 광고비가 줄어, 돈 안 쓰고 광고할 방법 중 하나로',did:'AI 영상 예시와 공모전 홍보 영상 제작, 유사 공모전 사례 조사 보고서',
-  gap:'하루틴을 본질적으로 어떻게 광고할지에 대한 고민 부족, 계속된 agency 외주화로 내부에서 해결할 생각 부족',
-  link:'https://youyo7.github.io/haroutine-video-sample/'},
- {g:'c',t:'하루틴 캐릭터 전환 검토',one:'광고 모델 대신 자체 캐릭터 시안',
-  bg:'광고 모델 계약 종료 대비',did:'4050 타깃 캡슐·정제형 캐릭터 시안과 외부 사례 정리',gap:'',link:''},
- {g:'d',t:'US 법인 월마감 · 실적보고',one:'현금시재·실적보고 PPT를 원본 전수 검토와 이중 검증으로',
-  bg:'US 법인 재무·실적 보고를 혼자 마감',did:'은행·카드·QuickBooks 대사, 하루틴·소나기 P&L, 사장님 보고 PPT, 송금 요청서·자금집행 메시지, 3개 계정 일일 메일 보고서',gap:'',link:''},
- {g:'d',t:'식신 식당 지도',one:'식권 앱 가맹 식당 162곳을 카카오맵 위에',
-  bg:'식권 앱으로 갈 수 있는 식당을 찾기 어려움',did:'지도·대표 메뉴·가격, 오늘 뭐 먹지 랜덤 뽑기',gap:'',link:'https://lunch.wrbio.co.kr'}
+  gap:'하루틴을 본질적으로 어떻게 광고할지에 대한 고민 부족, 계속된 agency 외주화로 내부에서 해결할 생각 부족',img:'th_haroutine.jpg',link:'https://youyo7.github.io/haroutine-video-sample/'},
+ {a:'haru',t:'하루틴 캐릭터 전환 검토',one:'광고 모델 대신 자체 캐릭터 시안',
+  bg:'광고 모델 계약 종료 대비',did:'4050 타깃 캡슐·정제형 캐릭터 시안, 외부 사례, 웹툰 시안',gap:'',img:'th_char.jpg',link:''},
+ {a:'us',t:'US 월마감 · 실적보고',one:'원본 전수 검토 + 이중 검증으로 보고',
+  bg:'US 법인 재무·실적 보고',did:'은행·카드·QuickBooks 대사, 하루틴·소나기 P&L, 사장님 보고 PPT, 송금 요청서·자금집행 메시지, 3개 계정 일일 메일 보고서',gap:'',img:'',link:''},
+ {a:'grp',t:'1층 로비 LED 영상',one:'강남 신사옥 초와이드 LED Wall 영상 시험',
+  bg:'1층 LED에 틀 영상 알아보기 (회장님)',did:'도면 기준 시안, 엘리베이터 개구부를 살린 물줄기·실사 폭포 영상 시험',gap:'',img:'th_led.jpg',link:''},
+ {a:'grp',t:'우리그룹 홈페이지 시안 비교',one:'시안 4종을 한 웹에서 바로 비교',
+  bg:'홈페이지 시안 검토',did:'시안 4종을 1~4 버튼으로 전환해 보는 비교 웹 → 사장님이 1번 선택',gap:'',img:'th_homepage.jpg',link:'https://youyo7.github.io/wooree-homepage-sample/'},
+ {a:'grp',t:'식신 식당 지도',one:'식권 앱 가맹 식당 162곳을 카카오맵 위에',
+  bg:'식권 앱으로 갈 수 있는 식당을 찾기 어려움',did:'지도·대표 메뉴·가격, 오늘 뭐 먹지 랜덤 뽑기',gap:'',img:'th_lunch.jpg',link:'https://lunch.wrbio.co.kr'}
 ];
-const tagName={a:'A. 윗선 지시',b:'B. 바이오',c:'C. 하루틴',d:'D. 내 업무'};
-const box=document.getElementById('pjs');
-P.forEach((p,i)=>{
-  const el=document.createElement('div');el.className='pj';el.dataset.g=p.g;
-  el.innerHTML=`<div class="hd"><span class="tag t-${p.g}">${tagName[p.g]}</span><h3><span class="no">${i+1}.</span>${p.t}</h3><p class="one">${p.one}</p><div class="more">눌러서 열기 ▾</div></div>
-  <div class="bd">
-   <div class="row"><div class="k">배경</div><div class="v">${p.bg}</div></div>
-   <div class="row"><div class="k">AI로 한 것</div><div class="v">${p.did}</div></div>
-   ${p.gap?`<div class="row gap"><div class="k">보인 갭</div><div class="v">${p.gap}</div></div>`:''}
-   ${p.link?`<a class="link" href="${p.link}" target="_blank" rel="noopener">열어 보기 ↗</a>`:''}
-  </div>`;
-  el.querySelector('.hd').onclick=()=>el.classList.toggle('open');
-  box.appendChild(el);
+// legend
+document.getElementById('legend').innerHTML='<span><i style="background:var(--red)"></i>빨강 = 보인 갭</span>';
+// view 1: columns
+const cols=document.getElementById('cols');
+Object.keys(A).forEach(k=>{
+  const items=W.map((w,i)=>({...w,i})).filter(w=>w.a===k);
+  const col=document.createElement('div');col.className='col';
+  col.innerHTML=`<div class="ch" style="border-color:${A[k].c};color:${A[k].c}">${A[k].n}<span>${items.length}건</span></div><div class="tl" style="grid-template-columns:${k==='bio'?'1fr 1fr':'1fr'}"></div>`;
+  items.forEach(w=>{const t=document.createElement('div');t.className='tile';t.style.borderLeftColor=A[k].c;
+    t.innerHTML=`<div class="n">${w.i+1}</div><h4>${w.t}</h4><p>${w.one}</p>${w.gap?'<span class="gapdot">보인 갭 있음</span>':''}`;
+    t.onclick=()=>openPop(w.i);col.querySelector('.tl').appendChild(t);});
+  cols.appendChild(col);
 });
-document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  document.querySelectorAll('.pj').forEach(c=>c.style.display=(b.dataset.f==='all'||c.dataset.g===b.dataset.f)?'':'none');
-});
-function toggleAll(){const cs=[...document.querySelectorAll('.pj')];const open=cs.some(c=>!c.classList.contains('open'));cs.forEach(c=>c.classList.toggle('open',open));}
-function openModal(s){document.getElementById('modalImg').src=s;document.getElementById('modal').classList.add('on');}
-const secs=[...document.querySelectorAll('section[id]')],links=[...document.querySelectorAll('nav a')];
-addEventListener('scroll',()=>{let cur=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));});
+// view 2: table
+let h='<tr><th style="width:38px">No</th><th style="width:70px">계열사</th><th style="width:170px">작업</th><th>AI로 한 것</th><th style="width:330px">보인 갭</th></tr>';
+W.forEach((w,i)=>{h+=`<tr class="click" onclick="openPop(${i})"><td class="c">${i+1}</td><td class="c"><span class="aff" style="background:${A[w.a].c}">${A[w.a].n}</span></td><td><b>${w.t}</b></td><td>${w.did}</td><td class="gap">${w.gap||''}</td></tr>`});
+document.getElementById('tbl').innerHTML=h;
+// view 3: gallery
+const gal=document.getElementById('gal');
+W.forEach((w,i)=>{const s=document.createElement('div');s.className='shot';
+  const im=w.img?`<div class="im" style="background-image:url(img/${w.img})"></div>`:`<div class="usbox"><b style="font-size:15px;color:var(--slate)">US 법인 보고 체계</b><div class="pills"><b>월마감</b><b>현금시재</b><b>실적보고 PPT</b><b>송금·자금집행</b><b>메일 보고서</b></div></div>`;
+  s.innerHTML=im+`<div class="cap" style="border-top-color:${A[w.a].c}">${i+1}. ${w.t}<span>${A[w.a].n}</span></div>`;
+  s.onclick=()=>openPop(i);gal.appendChild(s);});
+document.querySelectorAll('.vtabs button[data-v]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.vtabs button[data-v]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));});
+// popup
+const pop=document.getElementById('pop');
+function openPop(i){const w=W[i];
+  document.getElementById('pim').style.backgroundImage=w.img?`url(img/${w.img})`:'none';
+  document.getElementById('pim').innerHTML=w.img?'':'<div class="usbox" style="height:100%"><b style="font-size:18px;color:var(--slate)">US 법인 보고 체계</b><div class="pills"><b>월마감</b><b>현금시재</b><b>실적보고 PPT</b><b>송금·자금집행</b><b>메일 보고서</b></div></div>';
+  document.getElementById('ptx').innerHTML=`<button class="x" onclick="pop.classList.remove('on')">×</button><span class="aff" style="background:${A[w.a].c}">${A[w.a].n}</span><h3>${i+1}. ${w.t}</h3>
+   <div class="r"><div class="k">배경</div><div class="v">${w.bg}</div></div>
+   <div class="r"><div class="k">AI로 한 것</div><div class="v">${w.did}</div></div>
+   ${w.gap?`<div class="r g"><div class="k">보인 갭</div><div class="v">${w.gap}</div></div>`:''}
+   ${w.link?`<a class="go" href="${w.link}" target="_blank" rel="noopener">실제 화면 열기 ↗</a>`:''}`;
+  pop.classList.add('on');}
+pop.onclick=e=>{if(e.target===pop)pop.classList.remove('on')};
+// deck
+const S=[...document.querySelectorAll('.slide')];let cur=0;
+const nav=document.getElementById('nav');
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.t;b.onclick=()=>go(i);nav.appendChild(b);
+  const pg=s.querySelector('.pg');if(pg)pg.textContent=`${i+1} / ${S.length}`;});
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('on',j===cur));
+  [...nav.children].forEach((b,j)=>b.classList.toggle('on',j===cur));pop.classList.remove('on');
+  document.getElementById('prev').style.visibility=cur?'visible':'hidden';
+  document.getElementById('next').style.visibility=cur<S.length-1?'visible':'hidden';
+  history.replaceState(null,'','#'+(cur+1));}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='Escape'){pop.classList.remove('on');document.getElementById('zoom').classList.remove('on');return}
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+function fit(){const st=document.getElementById('stage');const s=Math.min((innerWidth-40)/1280,(innerHeight-60)/720);st.style.transform=`scale(${s})`;st.style.marginTop='30px'}
+addEventListener('resize',fit);fit();
+go(parseInt(location.hash.slice(1)||'1',10)-1||0);
 </script>
 </body>
 </html>
