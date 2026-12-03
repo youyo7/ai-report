@@ -46,7 +46,7 @@ body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto San
 .vtabs .legend{margin-left:auto;font-size:12.5px;color:var(--sub)}
 .vtabs .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--red);margin-right:5px;vertical-align:-1px}
 .view{display:none;flex:1;min-height:0}.view.on{display:block}
-.cols{display:grid;grid-template-columns:1fr 1.9fr 1fr 1fr 1.4fr;gap:10px;height:100%}
+.cols{display:grid;grid-template-columns:1fr 1.75fr 1fr 1fr 1.5fr;gap:10px;height:100%}
 .col{background:var(--soft);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .col .ch{font-size:14.5px;font-weight:800;padding:2px 2px 7px;border-bottom:3px solid;display:flex;justify-content:space-between;align-items:end}
 .col .ch span{font-weight:500;color:var(--sub);font-size:12px}
@@ -84,7 +84,7 @@ tr.click{cursor:pointer}
 #pop .r .k{font-weight:700;color:#5d6675}
 #pop .r.g .k,#pop .r.g .v{color:#c0392b;font-weight:700}
 #pop a.go{display:inline-block;margin-top:14px;background:#1f3a5f;color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:9px 15px;border-radius:6px}
-.gaps{display:grid;grid-template-rows:auto repeat(4,1fr);gap:8px;flex:1;min-height:0}
+.gaps{display:grid;grid-template-rows:auto repeat(3,1fr);gap:8px;flex:1;min-height:0}
 .grow{display:grid;grid-template-columns:200px 34px 1fr 34px 250px;align-items:stretch}
 .grow.hd>div{font-size:13px;font-weight:800;text-align:center;padding:7px;border-radius:5px;color:#fff}
 .grow .g1,.grow .g3{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:15px;font-weight:600}
@@ -248,7 +248,6 @@ tr.click{cursor:pointer}
       <div class="grow"><div class="g1"><span><span class="tag" style="background:var(--amber)">조명</span></span>온라인으로 잘 팔아보자</div><div class="ar">→</div><div class="g2">조명 산업에서 잘 되는 곳을 찾아 벤치마킹하는 고민 없이, 예시 홈페이지처럼 촬영해 보기에 머무름</div><div class="ar">→</div><div class="g3">장수램프 상세페이지 샘플 + 소개 영상</div></div>
       <div class="grow"><div class="g1"><span><span class="tag" style="background:var(--teal)">바이오</span></span>견적을 빨리, 제대로 내자</div><div class="ar">→</div><div class="g2">실제 병목이 무엇인지 문제 정의가 없고, 위에서 필요성을 못 느끼니 실제로 쓰려는 생각이 없음</div><div class="ar">→</div><div class="g3">견적도우미<small>quote.wrbio.co.kr</small></div></div>
       <div class="grow"><div class="g1"><span><span class="tag" style="background:var(--plum)">하루틴</span></span>광고비 없이 광고할 방법을 찾자</div><div class="ar">→</div><div class="g2">하루틴을 본질적으로 어떻게 알릴지 고민이 부족하고, 외주에 익숙해 내부에서 해결할 생각이 부족</div><div class="ar">→</div><div class="g3">AI 영상 예시 · 공모전 홍보 영상</div></div>
-      <div class="grow"><div class="g1"><span><span class="tag" style="background:var(--teal)">바이오</span></span>종합 재고를 처리하자</div><div class="ar">→</div><div class="g2">왜 쌓였는지, 누가 책임지는지 없이 처분 방안만 논의하고 끝남</div><div class="ar">→</div><div class="g3">회의록<small>meeting.wrbio.co.kr</small></div></div>
     </div>
   </div>
   <div class="foot"><span class="conf">대외비</span><span class="pg"></span></div>
@@ -266,7 +265,6 @@ tr.click{cursor:pointer}
           <li><span class="tag" style="background:var(--amber)">조명</span>무엇으로 잘 팔지 정하지 않고, 예시처럼 만들어 보기부터 시작</li>
           <li><span class="tag" style="background:var(--teal)">바이오</span>견적의 실제 병목이 무엇인지 정의 없이 도구부터</li>
           <li><span class="tag" style="background:var(--plum)">하루틴</span>하루틴을 어떻게 알릴지보다 돈 안 드는 방법부터</li>
-          <li><span class="tag" style="background:var(--teal)">바이오</span>재고 회의가 원인·책임 없이 처분 방안으로 끝남</li>
         </ol>
       </div>
       <div class="envc" style="border-top-color:var(--navy)">
@@ -294,7 +292,7 @@ tr.click{cursor:pointer}
       <div class="vs">?</div>
       <div class="side" style="border-color:var(--navy);background:var(--navy-l)">
         <div class="sh" style="color:var(--navy)">조직의 문제라면</div>
-        <ol><li>좋은 결과물을 만들어도 평가·보상으로 돌아오지 않는다</li><li>권한과 책임이 분명하지 않아, 원인을 따지기보다 넘어간다</li><li>위에서 방향을 정하지 않으면 실무는 움직일 이유가 없다</li></ol>
+        <ol><li>좋은 결과물을 만들어도 평가·보상으로 돌아오지 않는다</li><li>권한과 역할이 분명하지 않아, 누가 끝까지 챙길지 정해지지 않는다</li><li>위에서 방향을 정하지 않으면 실무는 움직일 이유가 없다</li></ol>
       </div>
     </div>
     <table class="dt">
@@ -364,9 +362,6 @@ const W=[
  {a:'bio',t:'우리바이오 견적도우미',one:'과거 견적 2,240건 기반 견적 작성 웹 프로그램',
   bg:'영업 견적 작성이 오래 걸리고, 가견적이 나가는 문제',did:'과거 견적 검색·복제, 배합비·단가 수정, 국문·영문 견적서 엑셀·PDF 출력, 아이디 로그인',
   gap:'실제 병목이 무엇인지 문제 정의가 없고, 위에서 필요성을 느끼지 않으니 실제로 쓰려는 생각이 없음',img:'th_quote.jpg',link:'https://quote.wrbio.co.kr'},
- {a:'bio',t:'바이오 계열 재고 회의록',one:'51분 녹음 → 화자 5명 구분, 안건 9건·할 일 6건',
-  bg:'그린사이언스·우리바이오·하루틴 종합 재고 회의 (11/26)',did:'녹음을 목소리별로 나누고 안건·결론·할 일을 정리, 발언마다 녹음 바로 재생',
-  gap:'현황 보고와 처분 방안 위주로, 왜 쌓였는지와 누가 책임지는지 없이 끝남',img:'th_meeting.jpg',link:'https://meeting.wrbio.co.kr'},
  {a:'bio',t:'우리바이오 실적분석 개선안',one:'사유코드 16개 · 확도 4단계 · 이월관리 시트',
   bg:'매월 계획대비 실적 사유가 "수주 이월"로만 끝남',did:'8월 자료 기준 보고 시트, 사유입력·이월관리 시트, 요약 분석표 5종 설계 (2026.10.15)',gap:'',img:'th_bio.jpg',link:''},
  {a:'bio',t:'우리바이오 OEM 홍보 사이트',one:'공개 데이터로 만든 제조 실적 사이트 시안',
@@ -383,7 +378,9 @@ const W=[
  {a:'grp',t:'우리그룹 홈페이지 시안 비교',one:'시안 4종을 한 웹에서 바로 비교',
   bg:'홈페이지 시안 검토',did:'시안 4종을 1~4 버튼으로 전환해 보는 비교 웹 → 사장님이 1번 선택',gap:'',img:'th_homepage.jpg',link:'https://youyo7.github.io/wooree-homepage-sample/'},
  {a:'grp',t:'식신 식당 지도',one:'식권 앱 가맹 식당 162곳을 카카오맵 위에',
-  bg:'식권 앱으로 갈 수 있는 식당을 찾기 어려움',did:'지도·대표 메뉴·가격, 오늘 뭐 먹지 랜덤 뽑기',gap:'',img:'th_lunch.jpg',link:'https://lunch.wrbio.co.kr'}
+  bg:'식권 앱으로 갈 수 있는 식당을 찾기 어려움',did:'지도·대표 메뉴·가격, 오늘 뭐 먹지 랜덤 뽑기',gap:'',img:'th_lunch.jpg',link:'https://lunch.wrbio.co.kr'},
+ {a:'grp',t:'회의록 정리',one:'녹음 → 화자 구분, 안건·할 일 정리, 발언마다 다시 듣기',
+  bg:'회의 내용을 정확히 남기고 관리',did:'회의 녹음을 목소리별로 나누고 안건·결론·할 일을 정리, 발언마다 녹음 바로 재생. 참석하지 않은 회의도 확인 가능',gap:'',img:'th_meeting.jpg',link:'https://meeting.wrbio.co.kr'}
 ];
 const US='<div class="usbox"><b class="t">US 법인 보고 체계</b><div class="pills"><b>월마감</b><b>현금시재</b><b>실적보고 PPT</b><b>송금·자금집행</b><b>메일 보고서</b></div></div>';
 const cols=document.getElementById('cols');
