@@ -163,6 +163,13 @@ tr.click{cursor:pointer}
 .chain.v span{text-align:left}
 .foot{justify-content:center}.foot .pg{margin-left:0}
 .prop .c{height:auto;min-height:420px}
+.cmp{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;flex:1;min-height:0}
+.cm{display:flex;flex-direction:column;gap:8px;height:100%;justify-content:center}
+.cm .ct{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:5px}
+.cm .ct b{font-size:16px}.cm .ct span{font-size:12.5px;color:var(--sub)}
+.cm img{width:100%;max-height:440px;object-fit:contain;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.ca{text-align:center;font-size:28px;color:#9aa3ae}
+.cnote{font-size:12.5px;color:var(--sub);text-align:right;margin-top:8px}
 </style>
 </head>
 <body class="tA">
@@ -280,15 +287,23 @@ tr.click{cursor:pointer}
 
 <section class="slide" data-t="부록">
   <div class="band"><span class="sec">부록</span><h2>참고 자료</h2><img class="logo" src="img/logo_l.png" alt=""></div>
-  <p class="msg">WOOREE 그룹 지분구조도 (기준 2026.06.30)</p>
-  <div class="body"><img class="own" src="img/ownership.jpg" alt="지분구조도" onclick="document.getElementById('zoom').classList.add('on')"></div>
-  <div class="foot">그림을 누르면 크게 보입니다<span class="pg"></span></div>
+  <p class="msg">WOOREE 그룹 지분구조도: 기존 자료와 재구성 비교</p>
+  <div class="body">
+    <div class="cmp">
+      <div class="cm"><div class="ct"><b>기존 자료</b><span>재무팀 · 2026.03.31 기준</span></div><img src="img/ownership_old.jpg" alt="기존 지분구조도" onclick="zoomImg(this.src)"></div>
+      <div class="ca">→</div>
+      <div class="cm"><div class="ct"><b>재구성</b><span>Brian Kang · 2026.06.30 기준</span></div><img src="img/ownership.jpg" alt="재구성 지분구조도" onclick="zoomImg(this.src)"></div>
+    </div>
+    <div class="cnote">두 자료는 기준일이 다릅니다. 그림을 누르면 크게 보입니다.</div>
+  </div>
+  <div class="foot"><span class="pg"></span></div>
 </section>
 
 </div></div>
-<div class="zoom" id="zoom" onclick="this.classList.remove('on')"><img src="img/ownership.jpg" alt=""></div>
+<div class="zoom" id="zoom" onclick="this.classList.remove('on')"><img id="zoomImg" src="img/ownership.jpg" alt=""></div>
 
 <script>
+function zoomImg(s){document.getElementById('zoomImg').src=s;document.getElementById('zoom').classList.add('on')}
 const A={jo:{n:'조명',c:'var(--amber)'},bio:{n:'바이오',c:'var(--teal)'},haru:{n:'하루틴',c:'var(--plum)'},us:{n:'US 법인',c:'var(--slate)'},grp:{n:'그룹',c:'var(--navy)'}};
 const W=[
  {a:'jo',t:'우리조명 몰 리뉴얼',one:'장수램프 몰 제품으로 소개 영상이 들어간 상세페이지 샘플',
