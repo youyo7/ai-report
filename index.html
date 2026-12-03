@@ -191,7 +191,7 @@ tr.click{cursor:pointer}
       <button class="on" data-v="v1">계열사별 보기</button>
       <button data-v="v2">한 장 표</button>
       <button data-v="v3">실제 화면</button>
-      <div class="legend"><i></i>빨강 = 보인 갭 · 항목을 누르면 상세</div>
+      <div class="legend">항목을 누르면 상세가 열립니다</div>
     </div>
     <div class="view on" id="v1"><div class="cols" id="cols"></div></div>
     <div class="view" id="v2"><table id="tbl"></table></div>
@@ -322,7 +322,7 @@ Object.keys(A).forEach(k=>{
   const col=document.createElement('div');col.className='col';
   col.innerHTML=`<div class="ch" style="border-color:${A[k].c};color:${A[k].c}">${A[k].n}<span>${items.length}건</span></div><div class="tl" style="grid-template-columns:1fr"></div>`;
   items.forEach(w=>{const t=document.createElement('div');t.className='tile';t.style.borderLeftColor=A[k].c;
-    t.innerHTML=`<div class="n">${w.i+1}</div><h4>${w.t}</h4><p>${w.one}</p>${w.gap?'<span class="gapdot">보인 갭 있음</span>':''}`;
+    t.innerHTML=`<div class="n">${w.i+1}</div><h4>${w.t}</h4><p>${w.one}</p>`;
     t.onclick=()=>openPop(w.i);col.querySelector('.tl').appendChild(t);});
   cols.appendChild(col);
 });
